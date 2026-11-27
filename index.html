@@ -1,0 +1,2811 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matchallie GO 🎀</title>
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="41AFD9F9-7B89-4882-B2C8-D7254E48BA4A_2.jpeg" />
+  <link id="faviconLink" rel="icon" href="41AFD9F9-7B89-4882-B2C8-D7254E48BA4A_2.jpeg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta id="appleAppTitleMeta" name="apple-mobile-web-app-title" content="Matchallie GO" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(160deg, #fff5f8 0%, #ffeef4 50%, #f2fbf5 100%);
+      color: #4a353d;
+    }
+    .font-quicksand {
+      font-family: 'Quicksand', sans-serif;
+    }
+    .glass-card,
+    .buyer-showcase-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid #ffd1e1;
+      box-shadow: 0 8px 24px rgba(255, 122, 168, 0.12);
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      transition: max-width 0.22s ease;
+    }
+    @media (min-width: 768px) {
+      .app-shell {
+        max-width: 760px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .app-shell {
+        max-width: 960px;
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #ff7aa8, #f45d92);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(244, 93, 146, 0.28);
+    }
+    .po-filter-pill.active,
+    .admin-subtab.active {
+      background: linear-gradient(135deg, #ff7aa8, #f45d92);
+      color: #ffffff;
+      border-color: #f45d92;
+    }
+  </style>
+</head>
+<body class="min-h-screen pt-4 sm:pt-6 pb-28 px-3 sm:px-5 lg:px-6 flex justify-center leading-relaxed overflow-x-hidden">
+
+  <div class="app-shell">
+
+    <!-- Header / Profile Card -->
+    <header class="glass-card rounded-[24px] pt-4 pb-5 px-4 sm:px-6 text-center mb-4 relative">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <button type="button" onclick="openIosInstallModal()" class="text-[11px] font-bold bg-[#f2fbf5] hover:bg-[#e1f5e8] border border-[#ccebd6] text-[#3f7d54] px-3 py-1.5 rounded-full cursor-pointer transition-colors">
+          📱 Pasang iOS
+        </button>
+
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="toggleNotifications()" class="relative bg-white hover:bg-[#ffe3ed] border border-[#ffd1e1] text-[#f45d92] text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer transition-colors">
+            🔔 Info
+            <span id="notifBadge" class="hidden ml-1 bg-[#f45d92] text-white text-[10px] px-1.5 py-0.2 rounded-full"></span>
+          </button>
+          <button type="button" id="headerAdminModeBtn" onclick="toggleAdminMode()" class="bg-[#ffe3ed] hover:bg-[#ffd1e1] text-[#f45d92] text-[11px] font-extrabold px-3 py-1.5 rounded-full border border-[#ffb6cf] cursor-pointer transition-colors">
+            👑 Web Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Logo & Identitas Toko -->
+      <div class="flex flex-col items-center">
+        <div class="w-16 h-16 rounded-full bg-[#ffe3ed] border-2 border-[#ff7aa8] flex items-center justify-center overflow-hidden shadow-sm mb-2">
+          <img id="mainLogoImg" src="41AFD9F9-7B89-4882-B2C8-D7254E48BA4A_2.jpeg" alt="Matchallie GO Logo" onerror="this.onerror=null;this.src='41AFD9F9-7B89-4882-B2C8-D7254E48BA4A_2.jpeg';" class="brand-logo-sync w-full h-full object-cover" />
+        </div>
+        <h1 id="storeBrandTitle" class="brand-name-sync font-quicksand font-bold text-[22px] text-[#f45d92] leading-tight">
+          Matchallie GO
+        </h1>
+        <p class="text-[12px] text-[#8c6d78] mt-0.5">
+          Trusted Global Group Order • China • Korea • Thailand • Jepang
+        </p>
+      </div>
+
+      <!-- Panel Notifikasi -->
+      <div id="notifPanel" class="hidden mt-3 text-left bg-[#fff9fb] border border-[#ffd1e1] rounded-[18px] p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-quicksand font-bold text-[13px] text-[#f45d92]">🔔 Update Terbaru</span>
+          <button type="button" onclick="toggleNotifications()" class="text-[11px] font-bold text-[#8c6d78] hover:text-[#f45d92] cursor-pointer">Tutup ✕</button>
+        </div>
+        <div id="notifListContainer" class="space-y-2 max-h-60 overflow-y-auto"></div>
+      </div>
+    </header>
+
+    <!-- TAB 1: HOME -->
+    <section id="home" class="tab-section glass-card rounded-[24px] p-4 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-quicksand font-bold text-[18px] text-[#f45d92]">🏠 Beranda <span class="brand-name-sync">Matchallie GO</span></h2>
+          <p class="text-[12px] text-[#8c6d78]">PO unggulan, akses cepat katalog, dan testimoni buyer</p>
+        </div>
+      </div>
+
+      <!-- Grid Gulir ke Samping: PO Terbaru & PO Paling Banyak Dipesan -->
+      <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1" id="homeFeaturedPoGrid"></div>
+
+      <!-- Strip Pratinjau Gambar PO yang Sedang Berlangsung -->
+      <div class="bg-[#fff8fb] border border-[#ffd1e1] rounded-[18px] p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-quicksand font-bold text-[13.5px] text-[#f45d92]">🛍️ PO yang Sedang Berlangsung</span>
+          <button type="button" onclick="goToPoTab()" class="text-[11px] font-bold text-[#f45d92] hover:underline cursor-pointer">
+            Lihat Semua →
+          </button>
+        </div>
+        <div id="homeOngoingImageStrip" class="flex gap-2.5 overflow-x-auto no-scrollbar py-0.5"></div>
+        <div id="homeStaticPoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Banner Klik: PO yang Sedang Dibuka -> Menuju Tab PO -->
+      <button type="button" onclick="goToPoTab()" class="w-full text-left bg-gradient-to-r from-[#ffe3ed] via-[#fff5f8] to-[#f2fbf5] border border-[#ffb6cf] rounded-[18px] p-3.5 flex items-center justify-between gap-3 hover:shadow-sm transition-all cursor-pointer">
+        <div>
+          <div class="font-quicksand font-bold text-[14px] text-[#f45d92]">✨ PO yang Sedang Dibuka</div>
+          <div id="homeOpenPoSubtitle" class="text-[11.5px] text-[#8c6d78]">Klik untuk membuka katalog PO &amp; chat admin</div>
+        </div>
+        <span class="bg-[#ff7aa8] text-white text-[11.5px] font-bold px-3 py-1.5 rounded-full shrink-0">Buka PO</span>
+      </button>
+
+      <!-- Testimoni Buyer & Form Kirim Ulasan -->
+      <div class="bg-white/95 border border-[#ffd1e1] rounded-[20px] p-3.5 sm:p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-quicksand font-bold text-[15px] text-[#f45d92]">💌 Testimoni Buyer</h3>
+          <span class="text-[10.5px] text-[#8c6d78]">Ulasan &amp; Balasan Admin</span>
+        </div>
+
+        <form onsubmit="handleTestimonialSubmit(event)" class="bg-[#fff9fb] border border-[#ffd1e1] rounded-[14px] p-3 space-y-2">
+          <input type="text" id="testiBuyerName" placeholder="Nama akun / LINE / WA (misal: @joah)" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+          <textarea id="testiText" rows="2" placeholder="Tulis pengalaman order atau ulasanmu..." class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <input type="file" id="testiPhotoInput" accept="image/*" onchange="handleTestiPhotoSelect(event)" class="text-[11px] text-[#8c6d78] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-[#ffe3ed] file:text-[#f45d92] file:font-bold cursor-pointer" />
+            <button type="submit" class="bg-[#ff7aa8] hover:bg-[#f45d92] text-white text-[11.5px] font-bold px-3.5 py-1.5 rounded-[10px] cursor-pointer">
+              Kirim Ulasan
+            </button>
+          </div>
+          <img id="testiPhotoPreview" src="" alt="Preview Testimoni" class="hidden w-24 h-24 object-cover rounded-[10px] border border-[#ffd1e1]" />
+        </form>
+
+        <div id="homeTestimonialsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KALKULATOR -->
+    <section id="calc" class="tab-section hidden glass-card rounded-[24px] p-4 sm:p-6 space-y-4">
+      <div>
+        <h2 class="font-quicksand font-bold text-[18px] text-[#f45d92]">🧮 Kalkulator Estimasi PO</h2>
+        <p class="text-[12px] text-[#8c6d78]">Hitung estimasi harga barang berdasarkan negara &amp; kurs</p>
+      </div>
+
+      <div class="bg-[#fff9fb] border border-[#ffd1e1] rounded-[18px] p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-[#4a353d] mb-1">Negara</label>
+            <select id="calcCountry" onchange="updateDefaultRate()" class="w-full py-2 px-3 rounded-[12px] border border-[#ffd1e1] bg-white text-[12.5px]">
+              <option value="China">🇨🇳 China (CNY)</option>
+              <option value="Korea">🇰🇷 Korea (KRW)</option>
+              <option value="Thailand">🇹🇭 Thailand (THB)</option>
+              <option value="Jepang">🇯🇵 Jepang (JPY)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#4a353d] mb-1">Kurs (Rp)</label>
+            <input type="number" step="any" id="calcRate" oninput="calculatePrice()" class="w-full py-2 px-3 rounded-[12px] border border-[#ffd1e1] bg-white text-[12.5px]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-[#4a353d] mb-1">Harga Mata Uang Asli</label>
+            <input type="number" step="any" id="calcPrice" value="100" oninput="calculatePrice()" class="w-full py-2 px-3 rounded-[12px] border border-[#ffd1e1] bg-white text-[12.5px]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#4a353d] mb-1">Biaya Layanan / Tax (Rp)</label>
+            <input type="number" step="any" id="calcFee" value="15000" oninput="calculatePrice()" class="w-full py-2 px-3 rounded-[12px] border border-[#ffd1e1] bg-white text-[12.5px]" />
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#ffd1e1] rounded-[16px] p-3.5 flex items-center justify-between">
+          <span class="text-[12px] font-bold text-[#8c6d78]">Estimasi Total</span>
+          <strong id="calcTotalResult" class="font-quicksand text-[20px] text-[#f45d92]">Rp 0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KATALOG PO -->
+    <section id="po" class="tab-section hidden glass-card rounded-[24px] p-4 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-quicksand font-bold text-[18px] text-[#f45d92]">🛍️ Katalog Pre-Order</h2>
+          <p class="text-[12px] text-[#8c6d78]">Pilih filter terbaru, terlaris, atau negara sesuai kebutuhan</p>
+        </div>
+        <span id="poCountBadge" class="text-[11px] font-extrabold bg-[#ffe3ed] text-[#f45d92] px-2.5 py-1 rounded-full">0 PO</span>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="setPoHighlightFilter('ALL', this)" class="po-filter-pill active px-3 py-1 rounded-full text-[11px] font-bold border border-[#ffd1e1] bg-white text-[#8c6d78] cursor-pointer">
+          Semua PO
+        </button>
+        <button type="button" onclick="setPoHighlightFilter('NEWEST', this)" class="po-filter-pill px-3 py-1 rounded-full text-[11px] font-bold border border-[#ffd1e1] bg-white text-[#8c6d78] cursor-pointer">
+          🆕 Terbaru
+        </button>
+        <button type="button" onclick="setPoHighlightFilter('POPULAR', this)" class="po-filter-pill px-3 py-1 rounded-full text-[11px] font-bold border border-[#ffd1e1] bg-white text-[#8c6d78] cursor-pointer">
+          🔥 Terlaris
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="setPoCountryFilter('ALL', this)" class="po-country-pill active px-2.5 py-1 rounded-full text-[10.5px] font-bold border border-[#ffd1e1] bg-white text-[#f45d92] cursor-pointer">Semua Negara</button>
+        <button type="button" onclick="setPoCountryFilter('China', this)" class="po-country-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold border border-[#ffd1e1] bg-[#fff9fb] text-[#8c6d78] cursor-pointer">🇨🇳 China</button>
+        <button type="button" onclick="setPoCountryFilter('Korea', this)" class="po-country-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold border border-[#ffd1e1] bg-[#fff9fb] text-[#8c6d78] cursor-pointer">🇰🇷 Korea</button>
+        <button type="button" onclick="setPoCountryFilter('Thailand', this)" class="po-country-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold border border-[#ffd1e1] bg-[#fff9fb] text-[#8c6d78] cursor-pointer">🇹🇭 Thailand</button>
+        <button type="button" onclick="setPoCountryFilter('Jepang', this)" class="po-country-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold border border-[#ffd1e1] bg-[#fff9fb] text-[#8c6d78] cursor-pointer">🇯🇵 Jepang</button>
+      </div>
+
+      <div id="poGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- TAB 4: UPDATE BATCH -->
+    <section id="batch" class="tab-section hidden glass-card rounded-[24px] p-4 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-quicksand font-bold text-[18px] text-[#f45d92]">📦 Update Pengiriman Batch</h2>
+          <p class="text-[12px] text-[#8c6d78]">Pantau progres pengiriman batch per negara &amp; artist</p>
+        </div>
+        <span id="batchFilterCountBadge" class="text-[11px] font-extrabold bg-[#ffe3ed] text-[#f45d92] px-2.5 py-1 rounded-full">0 Batch</span>
+      </div>
+
+      <div class="relative">
+        <input type="text" id="batchSearchInput" oninput="handleBatchSearchInput(this.value)" placeholder="Cari nama batch (misal: Batch 264)..." class="w-full py-2 px-3.5 pr-8 rounded-[12px] border border-[#ffd1e1] bg-white text-[12px]" />
+        <button type="button" id="clearBatchSearchBtn" onclick="clearBatchSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#8c6d78] hover:text-[#f45d92] cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="setCountryFilter('ALL', this)" class="country-pill px-3 py-1 rounded-full text-[11px] font-bold bg-[#ff7aa8] text-white cursor-pointer">Semua</button>
+        <button type="button" onclick="setCountryFilter('China', this)" class="country-pill px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 border border-[#ffd1e1] text-[#8c6d78] cursor-pointer">🇨🇳 China</button>
+        <button type="button" onclick="setCountryFilter('Korea', this)" class="country-pill px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 border border-[#ffd1e1] text-[#8c6d78] cursor-pointer">🇰🇷 Korea</button>
+        <button type="button" onclick="setCountryFilter('Thailand', this)" class="country-pill px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 border border-[#ffd1e1] text-[#8c6d78] cursor-pointer">🇹🇭 Thailand</button>
+        <button type="button" onclick="setCountryFilter('Jepang', this)" class="country-pill px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 border border-[#ffd1e1] text-[#8c6d78] cursor-pointer">🇯🇵 Jepang</button>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="setArtistFilter('ALL', this)" class="artist-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-[#3f7d54] text-white border border-[#3f7d54] cursor-pointer">Semua Artis</button>
+        <button type="button" onclick="setArtistFilter('ENHYPEN', this)" class="artist-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-[#f2fbf5] border border-[#ccebd6] text-[#3f7d54] cursor-pointer">ENHYPEN</button>
+        <button type="button" onclick="setArtistFilter('LNGSHOT', this)" class="artist-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-[#f2fbf5] border border-[#ccebd6] text-[#3f7d54] cursor-pointer">LNGSHOT</button>
+        <button type="button" onclick="setArtistFilter('Artis Lain', this)" class="artist-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-[#f2fbf5] border border-[#ccebd6] text-[#3f7d54] cursor-pointer">Artis Lain</button>
+      </div>
+
+      <div id="batchListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 5: FOTO ARRIVED -->
+    <section id="arrived" class="tab-section hidden glass-card rounded-[24px] p-4 sm:p-6 space-y-4">
+      <div>
+        <h2 class="font-quicksand font-bold text-[18px] text-[#f45d92]">📸 Dokumentasi Foto Arrived</h2>
+        <p class="text-[12px] text-[#8c6d78]">Klik foto untuk memperbesar tampilan</p>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="setArrivedFilter('ALL', this)" class="arrived-pill px-3 py-1 rounded-full text-[11px] font-bold bg-[#ff7aa8] text-white cursor-pointer">Semua</button>
+        <button type="button" onclick="setArrivedFilter('Proof CO', this)" class="arrived-pill px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 border border-[#ffd1e1] text-[#8c6d78] cursor-pointer">Proof CO</button>
+        <button type="button" onclick="setArrivedFilter('WH CH', this)" class="arrived-pill px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 border border-[#ffd1e1] text-[#8c6d78] cursor-pointer">WH CH</button>
+        <button type="button" onclick="setArrivedFilter('WH KR', this)" class="arrived-pill px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 border border-[#ffd1e1] text-[#8c6d78] cursor-pointer">WH KR</button>
+      </div>
+
+      <div id="arrivedGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- TAB 6A: BUYER PORTAL -->
+    <section id="buyer" class="tab-section hidden buyer-showcase-card rounded-[24px] p-4 sm:p-6 space-y-4">
+      <div id="buyerLoginView" class="space-y-4">
+        <div class="bg-white/95 border border-[#ffd1e1] rounded-[20px] p-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-[#ffe3ed] border-2 border-[#ff7aa8] overflow-hidden shrink-0">
+              <img src="41AFD9F9-7B89-4882-B2C8-D7254E48BA4A_2.jpeg" alt="Logo Toko" onerror="this.onerror=null;this.src='41AFD9F9-7B89-4882-B2C8-D7254E48BA4A_2.jpeg';" class="brand-logo-sync w-full h-full object-cover" />
+            </div>
+            <div>
+              <h2 class="font-quicksand font-bold text-[17px] text-[#f45d92]">🎀 Login Akun Buyer <span class="brand-name-sync">Matchallie GO</span></h2>
+              <p class="text-[11.5px] text-[#8c6d78] mt-0.5">
+                Masukkan <strong>Nama LINE / Nomor WA</strong> sesuai upnote admin (contoh: <code class="text-[#f45d92]">@joah</code>).
+              </p>
+            </div>
+          </div>
+          <form onsubmit="handleBuyerLogin(event)" class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="buyerLineWaInput" required placeholder="@joah atau 0812xxxxxxxx" class="flex-1 py-2 px-3.5 rounded-[12px] border border-[#ffd1e1] bg-[#fffcfd] text-[12.5px]" />
+            <button type="submit" class="bg-[#ff7aa8] hover:bg-[#f45d92] text-white text-[12.5px] font-bold px-4 py-2 rounded-[12px] cursor-pointer">
+              Masuk Akun
+            </button>
+<button type="button" onclick="loginWithLine()" class="w-full py-2.5 rounded-[14px] font-bold text-white text-[13px] shadow-sm transition active:scale-[0.98]" style="background-color: #06C755; margin-top: 8px;">
+  💬 Login dengan Akun LINE
+</button
+          </form>
+        </div>
+
+        <!-- Kontak Chat Admin -->
+        <div class="bg-white/95 border border-[#ffd1e1] rounded-[20px] p-3.5 space-y-2">
+          <div class="font-quicksand font-bold text-[13.5px] text-[#f45d92]">💬 Kontak Chat Admin</div>
+          <div id="guestAdminContactsBox" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- PO yang Sedang Berlangsung -->
+        <div class="bg-white/95 border border-[#ffd1e1] rounded-[20px] p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-quicksand font-bold text-[14.5px] text-[#f45d92]">🛍️ PO yang Sedang Berlangsung</h3>
+            <span id="guestPoCountBadge" class="text-[10px] font-bold bg-[#ffe3ed] text-[#f45d92] px-2.5 py-1 rounded-full">0 PO Aktif</span>
+          </div>
+          <div id="guestOngoingImageStrip" class="flex gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setGuestPoFilter('ALL', this)" class="guest-po-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-[#ff7aa8] text-white cursor-pointer">Semua</button>
+            <button type="button" onclick="setGuestPoFilter('NEWEST', this)" class="guest-po-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-[#fff5f8] border border-[#ffd1e1] text-[#8c6d78] cursor-pointer">🆕 Terbaru</button>
+            <button type="button" onclick="setGuestPoFilter('POPULAR', this)" class="guest-po-pill px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-[#fff5f8] border border-[#ffd1e1] text-[#8c6d78] cursor-pointer">🔥 Terlaris</button>
+          </div>
+          <div id="guestPoStaticGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Dashboard Buyer Setelah Login -->
+      <div id="buyerDashboardView" class="hidden space-y-3.5">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-dashed border-[#ffd1e1]">
+          <div class="flex items-center gap-2.5">
+            <label for="buyerProfilePhotoInput" class="relative w-11 h-11 rounded-full bg-[#ffe3ed] border-2 border-[#ff7aa8] flex items-center justify-center text-lg overflow-hidden cursor-pointer shrink-0">
+              <img id="buyerProfileAvatarImg" src="" alt="Foto Profil Buyer" class="hidden w-full h-full object-cover" />
+              <span id="buyerProfileAvatarEmoji" class="leading-none">🎀</span>
+            </label>
+            <input type="file" id="buyerProfilePhotoInput" accept="image/*" onchange="handleBuyerProfilePhotoSelect(event)" class="hidden" />
+            <div>
+              <span class="text-[11px] text-[#8c6d78] block leading-none">Halo, Buyer!</span>
+              <strong id="buyerDisplayName" class="font-quicksand text-[16px] text-[#f45d92]">@joah</strong>
+              <div class="flex items-center gap-2 mt-0.5">
+                <button type="button" onclick="document.getElementById('buyerProfilePhotoInput')?.click()" class="text-[10.5px] font-bold text-[#f45d92] hover:underline cursor-pointer">Ganti Foto</button>
+                <button type="button" id="removeBuyerProfilePhotoBtn" onclick="removeBuyerProfilePhoto()" class="hidden text-[10.5px] font-bold text-[#8c6d78] hover:text-[#e11d48] cursor-pointer">• Hapus Foto</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="handleBuyerLogout()" class="text-[11.5px] font-bold text-[#8c6d78] hover:text-[#f45d92] bg-white border border-[#ffd1e1] px-3 py-1.5 rounded-full cursor-pointer">
+            Ganti Akun
+          </button>
+        </div>
+
+        <div class="bg-white/95 border border-[#ffd1e1] rounded-[16px] p-3.5 flex items-center justify-between">
+          <span class="text-[12px] font-bold text-[#8c6d78]">Sisa Pembayaran</span>
+          <strong id="buyerRemainingAmount" class="font-quicksand text-[17px] text-[#f45d92]">Rp 0</strong>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-quicksand font-bold text-[13.5px] text-[#4a353d]">📦 Item Pesanan Anda</div>
+          <div id="buyerItemsList" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-white/95 border border-[#ffd1e1] rounded-[16px] p-3.5 space-y-2.5">
+          <div class="font-quicksand font-bold text-[13.5px] text-[#f45d92]">🧾 Kirim Bukti Pembayaran</div>
+          <input type="file" id="proofFileInput" accept="image/*" onchange="handleProofFileSelect(event)" class="w-full text-[11px] text-[#8c6d78] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-[#ffe3ed] file:text-[#f45d92] file:font-bold cursor-pointer" />
+          <img id="proofFilePreview" src="" alt="Preview Bukti" class="hidden w-28 h-28 object-cover rounded-[12px] border border-[#ffd1e1]" />
+          <button type="button" onclick="submitPaymentProof()" class="w-full bg-[#ff7aa8] hover:bg-[#f45d92] text-white text-[12px] font-bold py-2 rounded-[10px] cursor-pointer">
+            Kirim Bukti Pembayaran ✨
+          </button>
+        </div>
+
+        <div class="bg-white/90 border border-[#ffd1e1] rounded-[16px] p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-quicksand font-bold text-[12.5px] text-[#f45d92]">✨ PO Berlangsung</span>
+            <button type="button" onclick="goToPoTab()" class="text-[11px] font-bold text-[#f45d92] underline cursor-pointer">Semua →</button>
+          </div>
+          <div id="loggedBuyerPoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6B: ADMIN PANEL -->
+    <section id="admin" class="tab-section hidden glass-card rounded-[24px] p-4 sm:p-6 space-y-4">
+      <div id="adminLoginView" class="max-w-sm mx-auto bg-white/95 border border-[#ffd1e1] rounded-[20px] p-4 space-y-3">
+        <div>
+          <h2 class="font-quicksand font-bold text-[17px] text-[#f45d92]">👑 Login Web Admin</h2>
+          <p class="text-[11.5px] text-[#8c6d78]">Masuk menggunakan akun pengelola resmi Matchallie GO.</p>
+        </div>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-[#4a353d] mb-1">Username</label>
+            <input type="text" id="adminUsernameInput" required placeholder="" class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-[#fffcfd] text-[12.5px]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#4a353d] mb-1">Password</label>
+            <input type="password" id="adminPasswordInput" required placeholder="" class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-[#fffcfd] text-[12.5px]" />
+          </div>
+          <p id="adminLoginError" class="hidden text-[11.5px] font-bold text-[#e11d48]">Username atau password salah.</p>
+          <button type="submit" class="w-full bg-[#ff7aa8] hover:bg-[#f45d92] text-white text-[12.5px] font-bold py-2 rounded-[10px] cursor-pointer">
+            Masuk Admin
+          </button>
+        </form>
+      </div>
+
+      <div id="adminDashboardView" class="hidden space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-dashed border-[#ffd1e1]">
+          <div>
+            <span class="text-[10.5px] text-[#8c6d78] block leading-none">Mode Pengelola Aktif</span>
+            <strong id="activeAdminRoleBadge" class="font-quicksand text-[15px] text-[#f45d92]">Admin Utama</strong>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="resetAllWebsiteData()" class="text-[10.5px] font-bold text-[#8c6d78] hover:text-[#e11d48] bg-[#fff5f8] border border-[#ffd1e1] px-2.5 py-1.5 rounded-full cursor-pointer">
+              Reset
+            </button>
+            <button type="button" onclick="handleAdminLogout()" class="text-[11px] font-bold text-white bg-[#f45d92] px-3 py-1.5 rounded-full cursor-pointer">
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="openAdminSubTab('adm-po', this)" class="admin-subtab active px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#ffd1e1] bg-[#fff9fb] text-[#8c6d78] cursor-pointer">🛍️ Katalog PO</button>
+          <button type="button" onclick="openAdminSubTab('adm-batch', this)" class="admin-subtab px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#ffd1e1] bg-[#fff9fb] text-[#8c6d78] cursor-pointer">📦 Batch &amp; Arrived</button>
+          <button type="button" onclick="openAdminSubTab('adm-buyer', this)" class="admin-subtab px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#ffd1e1] bg-[#fff9fb] text-[#8c6d78] cursor-pointer">🧾 Buyer &amp; Bukti</button>
+          <button type="button" onclick="openAdminSubTab('adm-testi', this)" class="admin-subtab px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#ffd1e1] bg-[#fff9fb] text-[#8c6d78] cursor-pointer">💌 Testimoni</button>
+          <button type="button" onclick="openAdminSubTab('adm-branding', this)" class="admin-subtab px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#ffd1e1] bg-[#fff9fb] text-[#8c6d78] cursor-pointer">🎀 Logo &amp; Kontak</button>
+          <button type="button" onclick="openAdminSubTab('adm-info', this)" class="admin-subtab px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#ffd1e1] bg-[#fff9fb] text-[#8c6d78] cursor-pointer">🔔 Info &amp; Kurs</button>
+          <button type="button" onclick="openAdminSubTab('adm-accounts', this)" class="admin-subtab px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#ffd1e1] bg-[#fff9fb] text-[#8c6d78] cursor-pointer">🔐 Akun &amp; Wings</button>
+        </div>
+
+        <!-- Sub-Tab Admin: Katalog PO -->
+        <div id="adm-po" class="admin-panel space-y-3">
+          <form onsubmit="adminAddPo(event)" class="bg-[#fff8fa] border border-[#ffd1e1] rounded-[16px] p-3 space-y-2">
+            <div class="text-[12.5px] font-quicksand font-bold text-[#f45d92]">+ Tambah Item PO Baru</div>
+            <input type="text" id="newPoTitle" required placeholder="Nama Item PO" class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12.5px]" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="newPoCountry" class="py-2 px-2.5 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]">
+                <option value="China">China</option>
+                <option value="Korea">Korea</option>
+                <option value="Thailand">Thailand</option>
+                <option value="Jepang">Jepang</option>
+              </select>
+              <input type="number" id="newPoPrice" required placeholder="Harga (Rp)" class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12.5px]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="newPoNote" required placeholder="Ket: Bersih CH • Close 30 Nov" class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              <input type="number" id="newPoOrderCount" value="1" min="0" required placeholder="Jumlah Pesanan" class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-[#8c6d78] mb-0.5">Kontak Chat Admin PO</label>
+              <select id="newPoAdmin" class="w-full py-2 px-2.5 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]"></select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center gap-1.5 text-[11px] font-bold text-[#4a353d] bg-white px-2.5 py-1.5 rounded-[10px] border border-[#ffd1e1] cursor-pointer">
+                <input type="checkbox" id="newPoIsNewest" class="accent-[#f45d92]" />
+                <span>🆕 Terbaru</span>
+              </label>
+              <label class="flex items-center gap-1.5 text-[11px] font-bold text-[#4a353d] bg-white px-2.5 py-1.5 rounded-[10px] border border-[#ffd1e1] cursor-pointer">
+                <input type="checkbox" id="newPoIsPopular" class="accent-[#f45d92]" />
+                <span>🔥 Terlaris</span>
+              </label>
+            </div>
+            <div class="bg-white border border-dashed border-[#ffb6cf] rounded-[12px] p-2.5 space-y-2">
+              <label class="block text-[11px] font-bold text-[#4a353d]">Pilih File Foto PO</label>
+              <input type="file" id="newPoFile" accept="image/*" onchange="handleNewPoFileSelect(event)" class="w-full text-[11px] text-[#8c6d78] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-[#ffe3ed] file:text-[#f45d92] file:font-bold cursor-pointer" />
+              <div id="newPoFilePreviewWrap" class="hidden">
+                <img id="newPoFilePreviewImg" src="" alt="Preview Foto PO" class="h-24 rounded-[10px] object-cover border border-[#ffd1e1]" />
+              </div>
+              <input type="url" id="newPoImg" oninput="pendingNewPoFileDataUrl = ''" placeholder="Atau tempel URL Gambar (opsional)" class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-[#fffcfd] text-[12px]" />
+            </div>
+            <button type="submit" class="w-full bg-[#ff7aa8] hover:bg-[#f45d92] text-white text-[12px] font-bold py-2 rounded-[10px] cursor-pointer">
+              Tambah ke Katalog PO 🛍️
+            </button>
+          </form>
+
+          <div id="adminEditPoBox" class="hidden bg-[#f2fbf5] border-[1.5px] border-[#9fd8b2] rounded-[16px] p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[12.5px] font-quicksand font-bold text-[#3f7d54]">✏️ Edit Item PO</span>
+              <button type="button" onclick="closeAdminEditPo()" class="text-[11px] font-bold text-[#8c6d78] cursor-pointer">Batal ✕</button>
+            </div>
+            <input type="hidden" id="editPoId" />
+            <input type="text" id="editPoTitle" required class="w-full py-1.5 px-3 rounded-[10px] border border-[#ccebd6] bg-white text-[12px]" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="editPoCountry" class="py-1.5 px-2.5 rounded-[10px] border border-[#ccebd6] bg-white text-[12px]">
+                <option value="China">China</option>
+                <option value="Korea">Korea</option>
+                <option value="Thailand">Thailand</option>
+                <option value="Jepang">Jepang</option>
+              </select>
+              <input type="number" id="editPoPrice" required class="w-full py-1.5 px-3 rounded-[10px] border border-[#ccebd6] bg-white text-[12px]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="editPoNote" required class="w-full py-1.5 px-3 rounded-[10px] border border-[#ccebd6] bg-white text-[12px]" />
+              <input type="number" id="editPoOrderCount" min="0" required class="w-full py-1.5 px-3 rounded-[10px] border border-[#ccebd6] bg-white text-[12px]" />
+            </div>
+            <div class="bg-white border border-dashed border-[#9fd8b2] rounded-[10px] p-2 space-y-1.5">
+              <input type="file" id="editPoFile" accept="image/*" onchange="handleEditPoFileSelect(event)" class="w-full text-[11px] text-[#8c6d78] cursor-pointer" />
+              <input type="url" id="editPoImgUrl" placeholder="Atau URL Gambar..." class="w-full py-1.5 px-2.5 rounded-[8px] border border-[#ccebd6] text-[11.5px]" />
+            </div>
+            <button type="button" onclick="adminSaveEditedPo()" class="w-full bg-[#3f7d54] text-white text-[12px] font-bold py-2 rounded-[10px] cursor-pointer">
+              Simpan Perubahan PO ✓
+            </button>
+          </div>
+
+          <div id="adminPoManageList" class="space-y-2"></div>
+        </div>
+
+        <!-- Sub-Tab Admin: Batch & Arrived -->
+        <div id="adm-batch" class="admin-panel hidden space-y-4">
+          <div class="bg-[#f2fbf5] border border-[#ccebd6] rounded-[16px] p-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[12px] font-quicksand font-bold text-[#3f7d54]">☁️ Auto-Sync Arsip Batch &amp; Arrived ke Google Drive</div>
+              <div class="text-[10.5px] text-[#4a353d]">Setiap penyimpanan Batch &amp; Foto Arrived otomatis ditautkan ke folder Drive &amp; menyalin ringkasan arsip.</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="syncBatchArrivedToDrive(true)" class="bg-[#3f7d54] hover:bg-[#2f6341] text-white text-[11px] font-bold px-3 py-1.5 rounded-full cursor-pointer">
+                Sync &amp; Buka Drive ↗
+              </button>
+              <a href="https://drive.google.com/drive/folders/1_BJkMoM4OMbRgDmmF0z5k4tS-vikJjb0" target="_blank" rel="noopener noreferrer" class="bg-white border border-[#ccebd6] text-[#3f7d54] text-[11px] font-bold px-2.5 py-1.5 rounded-full">
+                📁 Folder
+              </a>
+            </div>
+          </div>
+
+          <form onsubmit="adminAddBatch(event)" class="bg-[#fff8fa] border border-[#ffd1e1] rounded-[16px] p-3 space-y-2">
+            <div class="text-[12.5px] font-quicksand font-bold text-[#f45d92]">+ Tambah / Update Batch Baru</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="newBatchName" required placeholder="Nama Batch (misal: Batch 265 CH)" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              <select id="newBatchCountry" class="py-1.5 px-2.5 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]">
+                <option value="China">China</option>
+                <option value="Korea">Korea</option>
+                <option value="Thailand">Thailand</option>
+                <option value="Jepang">Jepang</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="newBatchArtist" class="py-1.5 px-2.5 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]">
+                <option value="ENHYPEN">ENHYPEN</option>
+                <option value="LNGSHOT">LNGSHOT</option>
+                <option value="Artis Lain">Artis Lain</option>
+              </select>
+              <select id="newBatchStatus" class="py-1.5 px-2.5 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]">
+                <option value="Ordered">Ordered</option>
+                <option value="On Shopping">On Shopping</option>
+                <option value="Bea Cukai">Bea Cukai</option>
+                <option value="Arrived">Arrived</option>
+              </select>
+              <input type="number" id="newBatchProgress" min="0" max="100" value="25" required placeholder="Progres (%)" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            </div>
+            <input type="text" id="newBatchEta" placeholder="Estimasi tiba (misal: Est. 2 minggu)" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            <input type="text" id="newBatchNote" placeholder="Catatan update batch..." class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            <button type="submit" class="w-full bg-[#ff7aa8] hover:bg-[#f45d92] text-white text-[12px] font-bold py-2 rounded-[10px] cursor-pointer">
+              Simpan Batch &amp; Auto Sync Drive 📦
+            </button>
+          </form>
+
+          <div id="adminBatchManageList" class="space-y-2"></div>
+
+          <form onsubmit="adminAddArrivedPhoto(event)" class="bg-[#fff8fa] border border-[#ffd1e1] rounded-[16px] p-3 space-y-2">
+            <div class="text-[12.5px] font-quicksand font-bold text-[#f45d92]">+ Tambah Foto Arrived / Proof</div>
+            <input type="text" id="newArrivedTitle" required placeholder="Judul Foto (misal: Proof CO Batch 264)" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="newArrivedCategory" class="py-1.5 px-2.5 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]">
+                <option value="Proof CO">Proof CO</option>
+                <option value="WH CH">WH CH</option>
+                <option value="WH KR">WH KR</option>
+                <option value="WH THAI">WH THAI</option>
+                <option value="WH JP">WH JP</option>
+              </select>
+              <input type="text" id="newArrivedNote" placeholder="Keterangan singkat..." class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            </div>
+            <input type="file" id="newArrivedFile" accept="image/*" onchange="handleNewArrivedFileSelect(event)" class="w-full text-[11px] text-[#8c6d78] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-[#ffe3ed] file:text-[#f45d92] file:font-bold cursor-pointer" />
+            <input type="url" id="newArrivedImgUrl" oninput="pendingNewArrivedFileDataUrl = ''" placeholder="Atau URL Gambar (opsional)" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            <button type="submit" class="w-full bg-[#3f7d54] text-white text-[12px] font-bold py-2 rounded-[10px] cursor-pointer">
+              Tambah Foto Arrived &amp; Auto Sync Drive 📸
+            </button>
+          </form>
+
+          <div id="adminArrivedManageList" class="space-y-2"></div>
+        </div>
+
+        <!-- Sub-Tab Admin: Buyer & Bukti -->
+        <div id="adm-buyer" class="admin-panel hidden space-y-3">
+          <form onsubmit="adminAddOrEditBuyerBill(event)" class="bg-[#fff8fa] border border-[#ffd1e1] rounded-[16px] p-3 space-y-2">
+            <div class="text-[12.5px] font-quicksand font-bold text-[#f45d92]">➕ Tambah / Edit Tagihan Buyer</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="adminBillBuyerHandle" required placeholder="Nama LINE / Buyer (misal: @joah)" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              <input type="number" id="adminBillAmount" required min="0" placeholder="Nominal Tagihan (Rp)" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="adminBillItemTitle" placeholder="Nama Item / Keterangan (opsional)" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              <input type="text" id="adminBillBatch" placeholder="Batch (misal: Batch 264 CH)" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            </div>
+            <button type="submit" class="w-full bg-[#ff7aa8] hover:bg-[#f45d92] text-white text-[12px] font-bold py-2 rounded-[10px] cursor-pointer">
+              Simpan / Tambah Tagihan Buyer ✓
+            </button>
+          </form>
+
+          <div id="adminBuyerManageList" class="space-y-2"></div>
+          <div class="bg-[#fff8fa] border border-[#ffd1e1] rounded-[16px] p-3 space-y-2">
+            <div class="text-[12.5px] font-quicksand font-bold text-[#f45d92]">🧾 Bukti Pembayaran Masuk</div>
+            <div id="adminUploadedProofsList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab Admin: Testimoni -->
+        <div id="adm-testi" class="admin-panel hidden space-y-2.5">
+          <div id="adminTestiManageList" class="space-y-2"></div>
+        </div>
+
+        <!-- Sub-Tab Admin: Logo & Kontak -->
+        <div id="adm-branding" class="admin-panel hidden space-y-3">
+          <div class="bg-[#fff8fa] border border-[#ffd1e1] rounded-[16px] p-3.5 space-y-2.5">
+            <div class="text-[12.5px] font-quicksand font-bold text-[#f45d92]">🎀 Ubah Logo &amp; Nama Toko</div>
+            <p class="text-[11px] text-[#8c6d78]">Perubahan logo &amp; nama toko langsung diperbarui ke seluruh tampilan buyer serta ikon layar utama iPhone / iPad.</p>
+            <div>
+              <label class="block text-[11px] font-bold text-[#4a353d] mb-1">Nama Toko</label>
+              <input type="text" id="adminStoreNameInput" placeholder="Matchallie GO" class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            </div>
+            <div class="bg-white border border-dashed border-[#ffb6cf] rounded-[12px] p-2.5 space-y-2">
+              <label class="block text-[11px] font-bold text-[#4a353d]">Pilih File Foto Logo</label>
+              <input type="file" id="adminLogoFileInput" accept="image/*" onchange="handleAdminLogoFileSelect(event)" class="w-full text-[11px] text-[#8c6d78] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-[#ffe3ed] file:text-[#f45d92] file:font-bold cursor-pointer" />
+              <div class="flex items-center gap-2.5">
+                <img id="adminLogoPreviewImg" src="41AFD9F9-7B89-4882-B2C8-D7254E48BA4A_2.jpeg" alt="Preview Logo" onerror="this.onerror=null;this.src='41AFD9F9-7B89-4882-B2C8-D7254E48BA4A_2.jpeg';" class="w-14 h-14 rounded-full object-cover border-2 border-[#ff7aa8] bg-[#ffe3ed]" />
+                <input type="url" id="adminLogoUrlInput" oninput="pendingLogoFileDataUrl = ''; syncAdminLogoPreview();" placeholder="Atau tempel URL gambar logo..." class="flex-1 py-1.5 px-2.5 rounded-[10px] border border-[#ffd1e1] bg-[#fffcfd] text-[11.5px]" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="adminSaveBranding()" class="flex-1 bg-[#ff7aa8] hover:bg-[#f45d92] text-white text-[12px] font-bold py-2 px-3 rounded-[10px] cursor-pointer">
+                Simpan &amp; Terapkan ke Semua Buyer ✓
+              </button>
+              <button type="button" onclick="adminResetLogoDefault()" class="bg-white hover:bg-[#ffe3ed] border border-[#ffd1e1] text-[#8c6d78] text-[11.5px] font-bold py-2 px-3 rounded-[10px] cursor-pointer">
+                Reset Logo
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-[#fff8fa] border border-[#ffd1e1] rounded-[16px] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12.5px] font-quicksand font-bold text-[#f45d92]">💬 Kelola Kontak Chat Admin</span>
+              <button type="button" onclick="adminAddContactRow()" class="bg-[#f2fbf5] hover:bg-[#e1f5e8] border border-[#ccebd6] text-[#3f7d54] text-[11px] font-extrabold px-2.5 py-1 rounded-full cursor-pointer">
+                + Tambah Kontak
+              </button>
+            </div>
+            <div id="adminContactsEditorList" class="space-y-2"></div>
+            <button type="button" onclick="adminSaveContacts()" class="w-full bg-[#3f7d54] text-white text-[12px] font-bold py-2 rounded-[10px] cursor-pointer">
+              Simpan Semua Kontak Admin ✓
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-Tab Admin: Info & Kurs -->
+        <div id="adm-info" class="admin-panel hidden space-y-3">
+          <div class="bg-[#fff8fa] border border-[#ffd1e1] rounded-[16px] p-3.5 space-y-2.5">
+            <div class="text-[12.5px] font-quicksand font-bold text-[#f45d92]">🧮 Pengaturan Kurs Kalkulator</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div>
+                <label class="block text-[10.5px] font-bold text-[#4a353d] mb-0.5">China (CNY)</label>
+                <input type="number" step="any" id="admRateChina" class="w-full py-1.5 px-2.5 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-bold text-[#4a353d] mb-0.5">Korea (KRW)</label>
+                <input type="number" step="any" id="admRateKorea" class="w-full py-1.5 px-2.5 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-bold text-[#4a353d] mb-0.5">Thailand (THB)</label>
+                <input type="number" step="any" id="admRateThailand" class="w-full py-1.5 px-2.5 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-bold text-[#4a353d] mb-0.5">Jepang (JPY)</label>
+                <input type="number" step="any" id="admRateJepang" class="w-full py-1.5 px-2.5 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              </div>
+            </div>
+            <button type="button" onclick="adminSaveRates()" class="w-full bg-[#ff7aa8] text-white text-[12px] font-bold py-2 rounded-[10px] cursor-pointer">
+              Simpan Kurs ✓
+            </button>
+          </div>
+
+          <form onsubmit="adminAddNotification(event)" class="bg-[#fff8fa] border border-[#ffd1e1] rounded-[16px] p-3.5 space-y-2">
+            <div class="text-[12.5px] font-quicksand font-bold text-[#f45d92]">🔔 Tambah Notifikasi Info</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="newNotifTag" placeholder="Tag (misal: INFO PO)" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              <input type="text" id="newNotifTitle" required placeholder="Judul Notifikasi" class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            </div>
+            <input type="text" id="newNotifDesc" required placeholder="Isi pesan notifikasi..." class="w-full py-1.5 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+            <button type="submit" class="w-full bg-[#3f7d54] text-white text-[12px] font-bold py-2 rounded-[10px] cursor-pointer">
+              Kirim Notifikasi 🔔
+            </button>
+          </form>
+
+          <div id="adminNotifManageList" class="space-y-2"></div>
+        </div>
+
+        <!-- Sub-Tab Admin: Akun & Wings -->
+        <div id="adm-accounts" class="admin-panel hidden space-y-3">
+          <div id="legowoOwnAccountBox" class="bg-[#fff8fa] border border-[#ffd1e1] rounded-[16px] p-3.5 space-y-2.5">
+            <div class="text-[12.5px] font-quicksand font-bold text-[#f45d92]">🔑 Edit Nama &amp; Password Akun Utama</div>
+            <form onsubmit="adminUpdateLegowoAccount(event)" class="space-y-2">
+              <input type="password" id="legowoOldPassInput" required placeholder="Password terdulu..." class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input type="text" id="legowoNewUsernameInput" required placeholder="Username baru" class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+                <input type="password" id="legowoNewPassInput" placeholder="Password baru (opsional)" class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              </div>
+              <button type="submit" class="w-full bg-[#ff7aa8] text-white text-[12px] font-bold py-2 rounded-[10px] cursor-pointer">
+                Verifikasi &amp; Simpan Akun Utama ✓
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-[#fff8fa] border border-[#ffd1e1] rounded-[16px] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12.5px] font-quicksand font-bold text-[#f45d92]">🕊️ Pengaturan Fitur Admin Wings</span>
+              <span id="wingsAccessStatusBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#ffe3ed] text-[#f45d92]">Status</span>
+            </div>
+            <div id="wingsLegowoControls" class="space-y-2.5">
+              <label class="flex items-center gap-2 text-[11.5px] font-bold text-[#4a353d] bg-white px-3 py-2 rounded-[10px] border border-[#ffd1e1] cursor-pointer">
+                <input type="checkbox" id="wingsEnabledChk" class="accent-[#f45d92]" />
+                <span>Aktifkan Akses Login Admin Wings</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input type="password" id="wingsUsernameInput" placeholder="Kredensial akses tambahan..." class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+                <input type="password" id="wingsPasswordInput" placeholder="Password akses tambahan..." class="w-full py-2 px-3 rounded-[10px] border border-[#ffd1e1] bg-white text-[12px]" />
+              </div>
+
+              <div class="bg-white border border-[#ffd1e1] rounded-[12px] p-2.5 space-y-1.5">
+                <div class="text-[11px] font-extrabold text-[#4a353d]">Pilih Fitur yang Bisa Digunakan Admin Wings:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+                  <label class="flex items-center gap-1.5 bg-[#fff9fb] px-2.5 py-1.5 rounded-[8px] border border-[#ffd1e1] cursor-pointer">
+                    <input type="checkbox" id="wingsPermPo" onchange="renderWingsFeaturePreview()" class="accent-[#f45d92]" />
+                    <span>🛍️ Kelola Katalog PO</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 bg-[#fff9fb] px-2.5 py-1.5 rounded-[8px] border border-[#ffd1e1] cursor-pointer">
+                    <input type="checkbox" id="wingsPermBuyer" onchange="renderWingsFeaturePreview()" class="accent-[#f45d92]" />
+                    <span>🧾 Kelola Tagihan &amp; Bukti Buyer</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 bg-[#fff9fb] px-2.5 py-1.5 rounded-[8px] border border-[#ffd1e1] cursor-pointer">
+                    <input type="checkbox" id="wingsPermTesti" onchange="renderWingsFeaturePreview()" class="accent-[#f45d92]" />
+                    <span>💌 Balas &amp; Kelola Testimoni</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 bg-[#fff9fb] px-2.5 py-1.5 rounded-[8px] border border-[#ffd1e1] cursor-pointer">
+                    <input type="checkbox" id="wingsPermAccounts" onchange="renderWingsFeaturePreview()" class="accent-[#f45d92]" />
+                    <span>🔐 Lihat Panel Akun &amp; Wings</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="button" onclick="adminSaveWingsAccess()" class="w-full bg-[#f45d92] text-white text-[12px] font-bold py-2 rounded-[10px] cursor-pointer">
+                Simpan Hak Fitur &amp; Password Wings 🕊️
+              </button>
+            </div>
+
+            <!-- Preview Fitur yang Bisa Digunakan Admin Wings -->
+            <div class="bg-white border border-[#ccebd6] rounded-[12px] p-2.5 space-y-1.5">
+              <div class="text-[11px] font-extrabold text-[#3f7d54]">👁️ Preview Fitur Aktif Admin Wings:</div>
+              <div id="wingsFeaturePreviewList" class="flex flex-wrap gap-1.5 text-[10.5px]"></div>
+            </div>
+
+            <div id="wingsReadonlyNotice" class="hidden bg-white border border-dashed border-[#ffb6cf] rounded-[12px] p-2.5 text-[11px] text-[#8c6d78]">
+              Akses fitur dan password tambahan dikelola oleh admin utama.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center mt-6 text-[12px] text-[#8c6d78]">
+      © 2026 <span class="brand-name-sync">Matchallie GO</span> • Thank you for your trust ⸜(｡˃ ᵕ ˂ )⸝♡
+    </footer>
+  </div>
+
+  <!-- Modal Panduan Pasang iPhone / iPad -->
+  <div id="iosInstallModal" onclick="closeIosInstallModal()" class="fixed inset-0 bg-black/55 z-[65] hidden items-center justify-center p-4 backdrop-blur-[2px]">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-[24px] p-5 max-w-[380px] w-full border-2 border-[#ffd1e1] shadow-2xl space-y-3.5">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-12 h-12 rounded-[14px] bg-[#ffe3ed] border-2 border-[#ff7aa8] overflow-hidden shrink-0 shadow-xs">
+            <img id="iosModalLogoImg" src="41AFD9F9-7B89-4882-B2C8-D7254E48BA4A_2.jpeg" alt="Ikon Layar Utama iOS" onerror="this.onerror=null;this.src='41AFD9F9-7B89-4882-B2C8-D7254E48BA4A_2.jpeg';" class="brand-logo-sync w-full h-full object-cover" />
+          </div>
+          <div>
+            <span class="inline-block text-[10px] font-extrabold bg-[#f2fbf5] border border-[#ccebd6] text-[#3f7d54] px-2.5 py-0.5 rounded-full mb-1">IPHONE &amp; IPAD</span>
+            <h3 class="font-quicksand font-bold text-[16px] text-[#f45d92] leading-snug">Pasang <span class="brand-name-sync">Matchallie GO</span> di iPhone / iPad</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeIosInstallModal()" class="text-[#8c6d78] font-bold text-sm px-2 py-0.5 cursor-pointer">✕</button>
+      </div>
+      <ol class="space-y-2 text-[12.5px] text-[#4a353d] bg-[#fff9fb] border border-[#ffd1e1] rounded-[16px] p-3.5 list-decimal list-inside">
+        <li>Buka halaman di <strong>Safari</strong>.</li>
+        <li>Ketuk <strong>Bagikan</strong>, lalu pilih <strong>Tambah ke Layar Utama</strong>.</li>
+        <li>Aktifkan <strong>Buka sebagai App Web</strong> jika muncul, lalu ketuk <strong>Tambah</strong>.</li>
+        <li>Buka ikon <strong class="brand-name-sync">Matchallie GO</strong> dari layar utama (<strong>login dulu sebelum memasang</strong> supaya langsung tersambung ke akunmu).</li>
+      </ol>
+      <label class="flex items-center gap-2 text-[11.5px] text-[#8c6d78] cursor-pointer">
+        <input type="checkbox" id="dontShowIosAgainChk" class="accent-[#f45d92]" />
+        <span>Jangan tampilkan lagi</span>
+      </label>
+      <button type="button" onclick="closeIosInstallModal()" class="w-full bg-[#ff7aa8] hover:bg-[#f45d92] text-white text-[13px] font-bold py-2.5 rounded-[12px] cursor-pointer">
+        Mengerti ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="photoLightbox" onclick="closePhotoLightbox()" class="fixed inset-0 bg-black/75 z-[60] hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-[22px] p-3 max-w-[380px] w-full border-2 border-[#ffd1e1] shadow-2xl">
+      <div class="w-full rounded-[16px] overflow-hidden bg-[#ffe3ed] flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="Preview Foto" class="w-full h-auto max-h-[65vh] object-contain" />
+      </div>
+      <div class="mt-2.5 px-1 flex items-center justify-between gap-2">
+        <div>
+          <span id="lightboxBadge" class="inline-block text-[10px] font-extrabold bg-[#ffe3ed] text-[#f45d92] px-2 py-0.5 rounded-full mb-0.5">INFO</span>
+          <h4 id="lightboxTitle" class="font-quicksand font-bold text-[14.5px] text-[#4a353d]">Judul Foto</h4>
+        </div>
+        <button type="button" onclick="closePhotoLightbox()" class="bg-[#ff7aa8] text-white text-[12px] font-bold px-3.5 py-1.5 rounded-full cursor-pointer">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-0 right-0 z-40 px-2 pb-3 pt-2 bg-gradient-to-t from-[#fff5f8] via-[#fff5f8]/95 to-transparent">
+    <div class="max-w-[540px] md:max-w-[760px] lg:max-w-[960px] mx-auto glass-card rounded-[20px] p-1 grid grid-cols-6 gap-0.5 sm:gap-1 shadow-[0_8px_28px_rgba(255,122,168,0.22)]">
+      <button type="button" onclick="openTab('home', this)" class="nav-btn active flex flex-col items-center justify-center py-1.5 rounded-[14px] text-[10px] sm:text-[11px] font-bold text-[#8c6d78] cursor-pointer">
+        <span>🏠</span>
+        <span>Home</span>
+      </button>
+      <button type="button" onclick="openTab('calc', this)" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-[14px] text-[10px] sm:text-[11px] font-bold text-[#8c6d78] cursor-pointer">
+        <span>🧮</span>
+        <span>Kalkulator</span>
+      </button>
+      <button type="button" id="thirdNavTabBtn" onclick="openTab('po', this)" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-[14px] text-[10px] sm:text-[11px] font-bold text-[#8c6d78] cursor-pointer">
+        <span>🛍️</span>
+        <span>PO</span>
+      </button>
+      <button type="button" onclick="openTab('batch', this)" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-[14px] text-[10px] sm:text-[11px] font-bold text-[#8c6d78] cursor-pointer">
+        <span>📦</span>
+        <span>Batch</span>
+      </button>
+      <button type="button" onclick="openTab('arrived', this)" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-[14px] text-[10px] sm:text-[11px] font-bold text-[#8c6d78] cursor-pointer">
+        <span>📸</span>
+        <span>Arrived</span>
+      </button>
+      <button type="button" id="fifthNavTabBtn" onclick="openTab('buyer', this)" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-[14px] text-[10px] sm:text-[11px] font-bold text-[#8c6d78] cursor-pointer">
+        <span>🎀</span>
+        <span id="fifthNavTabLabel">Buyer</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'matchallie_go_state_v10';
+    const IOS_HIDE_KEY = 'matchallie_ios_install_dismissed';
+    const BATCH_ARRIVED_DRIVE_URL = 'https://drive.google.com/drive/folders/1_BJkMoM4OMbRgDmmF0z5k4tS-vikJjb0';
+    const DEFAULT_LOGO_FALLBACK = '41AFD9F9-7B89-4882-B2C8-D7254E48BA4A_2.jpeg';
+    const COUNTRY_FLAGS = { China: '🇨🇳', Korea: '🇰🇷', Thailand: '🇹🇭', Jepang: '🇯🇵' };
+
+    const DEFAULT_PO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280">' +
+      '<rect width="400" height="280" fill="#ffe3ed"/>' +
+      '<rect x="135" y="45" width="130" height="190" rx="16" fill="#ffffff" stroke="#ff7aa8" stroke-width="4"/>' +
+      '<circle cx="200" cy="118" r="32" fill="#ffd1e1"/>' +
+      '<text x="200" y="128" text-anchor="middle" font-size="30">🎀</text>' +
+      '<text x="200" y="185" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="14" fill="#f45d92">MATCHALLIE PO</text>' +
+      '</svg>'
+    );
+
+    const defaultState = {
+      adminAccounts: {
+        legowo: { username: 'legowo', password: 'hamba allah' },
+        wings: {
+          enabled: true,
+          username: 'wings',
+          password: 'wings123',
+          permissions: {
+            po: true,
+            buyer: true,
+            testi: true,
+            accounts: true
+          }
+        }
+      },
+      branding: {
+        storeName: 'Matchallie GO',
+        logoUrl: DEFAULT_LOGO_FALLBACK,
+        contacts: [
+          { id: 'adm_1', label: 'Contact Admin 1', lineId: 'undeathly_' },
+          { id: 'adm_2', label: 'Contact Admin 2', lineId: 'strawmoire' }
+        ]
+      },
+      defaultRates: { China: 2450, Korea: 12.5, Thailand: 485, Jepang: 112 },
+      notifications: [],
+      batches: [],
+      poList: [],
+      arrivedPhotos: [],
+      testimonials: [],
+      buyerRecords: [],
+      uploadedProofs: []
+    };
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(defaultState)),
+          ...parsed,
+          adminAccounts: {
+            legowo: { ...defaultState.adminAccounts.legowo, ...(parsed.adminAccounts?.legowo || {}) },
+            wings: {
+              ...defaultState.adminAccounts.wings,
+              ...(parsed.adminAccounts?.wings || {}),
+              permissions: {
+                ...defaultState.adminAccounts.wings.permissions,
+                ...(parsed.adminAccounts?.wings?.permissions || {})
+              }
+            }
+          },
+          branding: {
+            ...JSON.parse(JSON.stringify(defaultState.branding)),
+            ...(parsed.branding || {}),
+            logoUrl: (parsed.branding && typeof parsed.branding.logoUrl === 'string' && parsed.branding.logoUrl.trim())
+              ? parsed.branding.logoUrl.trim()
+              : DEFAULT_LOGO_FALLBACK,
+            contacts: Array.isArray(parsed.branding?.contacts) && parsed.branding.contacts.length > 0
+              ? parsed.branding.contacts
+              : JSON.parse(JSON.stringify(defaultState.branding.contacts))
+          }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    let appState = loadAppState();
+    function saveAppState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    let isAdminMode = false;
+    let isAdminLoggedIn = false;
+    let activeAdminRole = '';
+    let ongoingGlideTimer = null;
+    let activeCountryFilter = 'ALL';
+    let activeArtistFilter = 'ALL';
+    let activeBatchSearch = '';
+    let activeArrivedFilter = 'ALL';
+    let activePoHighlightFilter = 'ALL';
+    let activePoCountryFilter = 'ALL';
+    let activeGuestPoFilter = 'ALL';
+    let currentBuyerState = { name: '', key: '' };
+    let selectedProofBase64 = '';
+    let selectedProofFileName = '';
+    let selectedTestiPhotoBase64 = '';
+    let pendingNewPoFileDataUrl = '';
+    let pendingEditPoFileDataUrl = '';
+    let pendingNewArrivedFileDataUrl = '';
+    let pendingLogoFileDataUrl = '';
+    let draftAdminContacts = [];
+
+    function formatRupiah(num) {
+      const n = Number(num) || 0;
+      return 'Rp ' + n.toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getContactById(contactId) {
+      const contacts = appState.branding?.contacts || [];
+      return contacts.find((c) => c.id === contactId) || contacts[0] || { id: 'adm_1', label: 'Contact Admin 1', lineId: 'undeathly_' };
+    }
+
+    function buildLineChatUrl(lineId) {
+      const cleanId = String(lineId || '').trim().replace(/^@/, '');
+      if (!cleanId) return 'https://line.me/R/';
+      return 'https://line.me/R/ti/p/~' + encodeURIComponent(cleanId);
+    }
+
+    function applyBrandingToUI() {
+      const brand = appState.branding || defaultState.branding;
+      const storeName = brand.storeName || 'Matchallie GO';
+      const activeLogoSrc = (brand.logoUrl && String(brand.logoUrl).trim())
+        ? brand.logoUrl.trim()
+        : DEFAULT_LOGO_FALLBACK;
+
+      document.title = `${storeName} 🎀`;
+      const appleTitleMeta = document.getElementById('appleAppTitleMeta');
+      if (appleTitleMeta) appleTitleMeta.setAttribute('content', storeName);
+
+      document.querySelectorAll('.brand-name-sync').forEach((el) => {
+        el.textContent = storeName;
+      });
+
+      document.querySelectorAll('.brand-logo-sync').forEach((imgEl) => {
+        imgEl.src = activeLogoSrc;
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = DEFAULT_LOGO_FALLBACK;
+        };
+      });
+
+      const appleTouchLink = document.getElementById('appleTouchIconLink');
+      const faviconLink = document.getElementById('faviconLink');
+      if (appleTouchLink) appleTouchLink.setAttribute('href', activeLogoSrc);
+      if (faviconLink) faviconLink.setAttribute('href', activeLogoSrc);
+
+      const poAdminSelect = document.getElementById('newPoAdmin');
+      if (poAdminSelect) {
+        const contacts = brand.contacts || [];
+        poAdminSelect.innerHTML = contacts.length
+          ? contacts.map((c, idx) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label || `Contact Admin ${idx + 1}`)}</option>`).join('')
+          : '<option value="adm_1">Contact Admin 1</option>';
+      }
+
+      renderGuestAdminContacts();
+    }
+
+    function renderGuestAdminContacts() {
+      const box = document.getElementById('guestAdminContactsBox');
+      if (!box) return;
+      const contacts = appState.branding?.contacts || [];
+      box.innerHTML = contacts.map((c, idx) => {
+        const labelText = `Contact Admin ${idx + 1}`;
+        const url = buildLineChatUrl(c.lineId);
+        return `
+          <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+             class="flex items-center justify-between gap-2 bg-[#fff5f8] hover:bg-[#ffe3ed] border border-[#ffd1e1] rounded-[12px] px-3 py-2 text-[12px] font-bold text-[#4a353d] transition-colors">
+            <span>💬 ${escapeHtml(labelText)}</span>
+            <span class="text-[10.5px] text-[#f45d92]">Chat ↗</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function goToPoTab() {
+      const poBtn = document.querySelectorAll('.nav-btn')[2];
+      openTab('po', poBtn);
+    }
+
+    function getFilteredPoItems(highlightFilter = 'ALL', countryFilter = 'ALL') {
+      return (appState.poList || []).filter((item) => {
+        const matchCountry = countryFilter === 'ALL' || item.country === countryFilter;
+        if (!matchCountry) return false;
+        if (highlightFilter === 'NEWEST') return Boolean(item.isNewest);
+        if (highlightFilter === 'POPULAR') return Boolean(item.isPopular);
+        return true;
+      });
+    }
+
+    function renderPoCard(item, compact = false) {
+      const contacts = appState.branding?.contacts || [];
+      const contactIdx = contacts.findIndex((c) => c.id === item.contactId);
+      const contact = contactIdx >= 0 ? contacts[contactIdx] : getContactById(item.contactId);
+      const contactDisplayLabel = contactIdx >= 0 ? `Contact Admin ${contactIdx + 1}` : (contact.label || 'Contact Admin 1');
+      const chatUrl = buildLineChatUrl(contact.lineId);
+      const flag = COUNTRY_FLAGS[item.country] || '🌏';
+      const imgSrc = item.img || DEFAULT_PO_SVG;
+      const orderCount = Number(item.orderCount) || 0;
+
+      return `
+        <div class="bg-white border border-[#ffd1e1] rounded-[16px] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-sm transition-shadow">
+          <div>
+            <div class="relative ${compact ? 'h-28' : 'h-36'} bg-[#fff5f8] overflow-hidden cursor-pointer"
+                 onclick="openPhotoLightbox('${escapeHtml(imgSrc)}', '${escapeHtml(item.title)}', '${escapeHtml(item.country)}')">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='${DEFAULT_PO_SVG}';" class="w-full h-full object-cover" />
+              <div class="absolute top-2 left-2 flex flex-wrap gap-1">
+                <span class="text-[9.5px] font-extrabold bg-white/95 text-[#4a353d] px-2 py-0.5 rounded-full border border-[#ffd1e1]">${flag} ${escapeHtml(item.country)}</span>
+                ${item.isNewest ? '<span class="text-[9.5px] font-extrabold bg-[#ff7aa8] text-white px-2 py-0.5 rounded-full">🆕 Terbaru</span>' : ''}
+                ${item.isPopular ? '<span class="text-[9.5px] font-extrabold bg-[#3f7d54] text-white px-2 py-0.5 rounded-full">🔥 Terlaris</span>' : ''}
+              </div>
+            </div>
+            <div class="p-3 space-y-1">
+              <div class="font-quicksand font-bold text-[13.5px] text-[#4a353d] leading-snug line-clamp-2">${escapeHtml(item.title)}</div>
+              <div class="text-[13px] font-extrabold text-[#f45d92]">${formatRupiah(item.price)}</div>
+              <div class="text-[11px] text-[#8c6d78] line-clamp-2">${escapeHtml(item.note)}</div>
+              <div class="pt-1 flex items-center justify-between text-[10.5px] font-bold text-[#3f7d54]">
+                <span>📦 Pesanan: <strong id="poOrderNum_${escapeHtml(item.id)}">${orderCount}</strong></span>
+                <button type="button" onclick="incrementPoOrderCount('${escapeHtml(item.id)}')" class="bg-[#f2fbf5] hover:bg-[#e1f5e8] border border-[#ccebd6] text-[#3f7d54] px-2 py-0.5 rounded-full cursor-pointer">
+                  + Pesan
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="px-3 pb-3">
+            <a href="${escapeHtml(chatUrl)}" target="_blank" rel="noopener noreferrer"
+               class="w-full block text-center bg-[#ffe3ed] hover:bg-[#ffd1e1] text-[#f45d92] text-[11.5px] font-bold py-1.5 rounded-[10px] transition-colors">
+              💬 ${escapeHtml(contactDisplayLabel)} ↗
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function incrementPoOrderCount(poId) {
+      try {
+        const idx = (appState.poList || []).findIndex((p) => p.id === poId);
+        if (idx === -1) return;
+        appState.poList[idx].orderCount = (Number(appState.poList[idx].orderCount) || 0) + 1;
+        saveAppState();
+        renderAllPoViews();
+        showToast('Jumlah pesanan ditambahkan 📦');
+      } catch (e) {
+        showToast('Gagal memperbarui jumlah pesanan');
+      }
+    }
+
+    function renderOngoingImageStrip(containerId) {
+      const strip = document.getElementById(containerId);
+      if (!strip) return;
+      const items = appState.poList || [];
+      if (!items.length) {
+        strip.innerHTML = '<div class="text-[11px] text-[#8c6d78]">Belum ada PO aktif. Tambahkan lewat Web Admin.</div>';
+        return;
+      }
+      const doubled = items.length > 1 ? items.concat(items) : items;
+      strip.innerHTML = doubled.map((item) => {
+        const imgSrc = item.img || DEFAULT_PO_SVG;
+        return `
+          <button type="button" onclick="openPhotoLightbox('${escapeHtml(imgSrc)}', '${escapeHtml(item.title)}', '${escapeHtml(item.country)}')"
+                  class="shrink-0 w-20 h-20 rounded-[14px] overflow-hidden border border-[#ffd1e1] bg-white cursor-pointer">
+            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='${DEFAULT_PO_SVG}';" class="w-full h-full object-cover" />
+          </button>
+        `;
+      }).join('');
+    }
+
+    function startOngoingGlideLoop() {
+      if (ongoingGlideTimer) {
+        clearInterval(ongoingGlideTimer);
+        ongoingGlideTimer = null;
+      }
+      ongoingGlideTimer = setInterval(() => {
+        ['homeOngoingImageStrip', 'guestOngoingImageStrip'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el || el.scrollWidth <= el.clientWidth + 2) return;
+          if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) {
+            el.scrollLeft = 0;
+          } else {
+            el.scrollLeft += 1;
+          }
+        });
+      }, 35);
+    }
+
+    function renderHomeViews() {
+      const featuredGrid = document.getElementById('homeFeaturedPoGrid');
+      const staticGrid = document.getElementById('homeStaticPoGrid');
+      const subtitleEl = document.getElementById('homeOpenPoSubtitle');
+      const allPo = appState.poList || [];
+
+      if (subtitleEl) {
+        subtitleEl.textContent = allPo.length
+          ? `${allPo.length} PO aktif tersedia • Klik untuk masuk ke tab PO`
+          : 'Belum ada PO aktif • Kelola katalog lewat Web Admin';
+      }
+
+      if (featuredGrid) {
+        const featured = allPo.filter((p) => p.isNewest || p.isPopular);
+        const listToShow = featured.length ? featured : allPo;
+        featuredGrid.innerHTML = listToShow.length
+          ? listToShow.map((item) => `
+              <div class="min-w-[235px] sm:min-w-[260px] shrink-0">
+                ${renderPoCard(item, true)}
+              </div>
+            `).join('')
+          : '<div class="w-full text-center text-[11.5px] text-[#8c6d78] bg-[#fff9fb] border border-[#ffd1e1] rounded-[14px] py-4">Belum ada PO unggulan.</div>';
+      }
+
+      renderOngoingImageStrip('homeOngoingImageStrip');
+
+      if (staticGrid) {
+        staticGrid.innerHTML = allPo.length
+          ? allPo.slice(0, 6).map((item) => renderPoCard(item, true)).join('')
+          : '';
+      }
+
+      renderTestimonialsList();
+    }
+
+    function setPoHighlightFilter(filterVal, btnEl) {
+      activePoHighlightFilter = filterVal;
+      document.querySelectorAll('.po-filter-pill').forEach((b) => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderPoCatalogGrid();
+    }
+
+    function setPoCountryFilter(countryVal, btnEl) {
+      activePoCountryFilter = countryVal;
+      document.querySelectorAll('.po-country-pill').forEach((b) => {
+        b.classList.remove('active', 'bg-[#ffe3ed]', 'text-[#f45d92]');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active', 'bg-[#ffe3ed]', 'text-[#f45d92]');
+      }
+      renderPoCatalogGrid();
+    }
+
+    function renderPoCatalogGrid() {
+      const grid = document.getElementById('poGridContainer');
+      const badge = document.getElementById('poCountBadge');
+      const items = getFilteredPoItems(activePoHighlightFilter, activePoCountryFilter);
+      if (badge) badge.textContent = `${items.length} PO`;
+      if (!grid) return;
+      if (!items.length) {
+        grid.innerHTML = '<div class="col-span-full text-center text-[12px] text-[#8c6d78] py-6">Belum ada item PO yang tersedia.</div>';
+        return;
+      }
+      grid.innerHTML = items.map((item) => renderPoCard(item, false)).join('');
+    }
+
+    function setGuestPoFilter(filterVal, btnEl) {
+      activeGuestPoFilter = filterVal;
+      document.querySelectorAll('.guest-po-pill').forEach((b) => {
+        b.classList.remove('bg-[#ff7aa8]', 'text-white');
+        b.classList.add('bg-[#fff5f8]', 'text-[#8c6d78]');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('bg-[#fff5f8]', 'text-[#8c6d78]');
+        btnEl.classList.add('bg-[#ff7aa8]', 'text-white');
+      }
+      renderGuestPoPreview();
+    }
+
+    function renderGuestPoPreview() {
+      const badge = document.getElementById('guestPoCountBadge');
+      const grid = document.getElementById('guestPoStaticGrid');
+      const loggedGrid = document.getElementById('loggedBuyerPoGrid');
+      const items = getFilteredPoItems(activeGuestPoFilter, 'ALL');
+
+      if (badge) badge.textContent = `${items.length} PO Aktif`;
+      renderOngoingImageStrip('guestOngoingImageStrip');
+
+      if (grid) {
+        grid.innerHTML = items.length
+          ? items.map((item) => renderPoCard(item, true)).join('')
+          : '<div class="col-span-full text-center text-[11.5px] text-[#8c6d78] py-3">Belum ada item PO aktif.</div>';
+      }
+      if (loggedGrid) {
+        const list = (appState.poList || []).slice(0, 3);
+        loggedGrid.innerHTML = list.length
+          ? list.map((item) => renderPoCard(item, true)).join('')
+          : '<div class="col-span-full text-center text-[11px] text-[#8c6d78] py-2">Belum ada PO aktif.</div>';
+      }
+    }
+
+    function renderAllPoViews() {
+      renderHomeViews();
+      renderPoCatalogGrid();
+      renderGuestPoPreview();
+    }
+
+    function handleTestiPhotoSelect(event) {
+      const file = event.target?.files?.[0];
+      const preview = document.getElementById('testiPhotoPreview');
+      if (!file) {
+        selectedTestiPhotoBase64 = '';
+        if (preview) { preview.src = ''; preview.classList.add('hidden'); }
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        selectedTestiPhotoBase64 = e.target?.result || '';
+        if (preview && selectedTestiPhotoBase64) {
+          preview.src = selectedTestiPhotoBase64;
+          preview.classList.remove('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleTestimonialSubmit(e) {
+      e.preventDefault();
+      try {
+        const nameInput = document.getElementById('testiBuyerName');
+        const textInput = document.getElementById('testiText');
+        const fileInput = document.getElementById('testiPhotoInput');
+        const buyerName = String(nameInput?.value || currentBuyerState.name || '').trim();
+        const text = String(textInput?.value || '').trim();
+
+        if (!buyerName || !text) {
+          showToast('Lengkapi nama akun dan ulasan terlebih dahulu');
+          return;
+        }
+
+        const matchedBuyer = (appState.buyerRecords || []).find(
+          (r) => r.displayName.toLowerCase() === buyerName.toLowerCase() || r.key === buyerName.toLowerCase().replace(/^@/, '')
+        );
+
+        appState.testimonials = appState.testimonials || [];
+        appState.testimonials.unshift({
+          id: 'testi_' + Date.now(),
+          buyerName,
+          avatarUrl: matchedBuyer?.avatarUrl || '',
+          text,
+          reply: '',
+          img: selectedTestiPhotoBase64 || ''
+        });
+        saveAppState();
+
+        if (nameInput) nameInput.value = '';
+        if (textInput) textInput.value = '';
+        if (fileInput) fileInput.value = '';
+        selectedTestiPhotoBase64 = '';
+        const preview = document.getElementById('testiPhotoPreview');
+        if (preview) { preview.src = ''; preview.classList.add('hidden'); }
+
+        renderTestimonialsList();
+        renderAdminTestiList();
+        showToast('Ulasan testimoni berhasil dikirim 💌');
+      } catch (err) {
+        showToast('Gagal mengirim ulasan');
+      }
+    }
+
+    function renderTestimonialsList() {
+      const container = document.getElementById('homeTestimonialsList');
+      if (!container) return;
+      const list = appState.testimonials || [];
+      if (!list.length) {
+        container.innerHTML = '<div class="text-[11.5px] text-[#8c6d78] text-center py-3">Belum ada testimoni. Jadilah yang pertama menulis ulasan!</div>';
+        return;
+      }
+      container.innerHTML = list.map((t) => {
+        const buyerRec = (appState.buyerRecords || []).find(
+          (r) => r.displayName.toLowerCase() === String(t.buyerName || '').toLowerCase()
+        );
+        const avatar = buyerRec?.avatarUrl || t.avatarUrl || '';
+        return `
+          <div class="bg-[#fff9fb] border border-[#ffd1e1] rounded-[14px] p-3 space-y-2">
+            <div class="flex items-center gap-2">
+              ${avatar
+                ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(t.buyerName)}" class="w-7 h-7 rounded-full object-cover border border-[#ff7aa8]" />`
+                : `<span class="w-7 h-7 rounded-full bg-[#ffe3ed] border border-[#ffb6cf] flex items-center justify-center text-xs">🎀</span>`
+              }
+              <strong class="text-[12px] text-[#4a353d]">${escapeHtml(t.buyerName)}</strong>
+            </div>
+            <p class="text-[12px] text-[#4a353d] leading-relaxed">${escapeHtml(t.text)}</p>
+            ${t.img ? `<img src="${escapeHtml(t.img)}" alt="Foto Testimoni" onclick="openPhotoLightbox('${escapeHtml(t.img)}', 'Testimoni ${escapeHtml(t.buyerName)}', 'ULASAN')" class="w-28 h-28 object-cover rounded-[10px] border border-[#ffd1e1] cursor-pointer" />` : ''}
+            ${t.reply ? `
+              <div class="bg-[#f2fbf5] border border-[#ccebd6] rounded-[10px] p-2 text-[11px] text-[#3f7d54]">
+                <strong>Balasan Admin:</strong> ${escapeHtml(t.reply)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateDefaultRate() {
+      const countrySelect = document.getElementById('calcCountry');
+      const rateInput = document.getElementById('calcRate');
+      if (!countrySelect || !rateInput) return;
+      const rate = appState.defaultRates?.[countrySelect.value] ?? 1000;
+      rateInput.value = rate;
+      calculatePrice();
+    }
+
+    function calculatePrice() {
+      const rate = Number(document.getElementById('calcRate')?.value) || 0;
+      const price = Number(document.getElementById('calcPrice')?.value) || 0;
+      const fee = Number(document.getElementById('calcFee')?.value) || 0;
+      const total = Math.round(rate * price + fee);
+      const out = document.getElementById('calcTotalResult');
+      if (out) out.textContent = formatRupiah(total);
+    }
+
+    function handleBatchSearchInput(val) {
+      activeBatchSearch = String(val || '').trim().toLowerCase();
+      const clearBtn = document.getElementById('clearBatchSearchBtn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !activeBatchSearch);
+      renderPublicBatches();
+    }
+
+    function clearBatchSearch() {
+      const input = document.getElementById('batchSearchInput');
+      if (input) input.value = '';
+      handleBatchSearchInput('');
+    }
+
+    function setCountryFilter(country, btnEl) {
+      activeCountryFilter = country;
+      document.querySelectorAll('.country-pill').forEach((b) => {
+        b.classList.remove('bg-[#ff7aa8]', 'text-white');
+        b.classList.add('bg-white/90', 'border', 'border-[#ffd1e1]', 'text-[#8c6d78]');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('bg-white/90', 'border', 'border-[#ffd1e1]', 'text-[#8c6d78]');
+        btnEl.classList.add('bg-[#ff7aa8]', 'text-white');
+      }
+      renderPublicBatches();
+    }
+
+    function setArtistFilter(artist, btnEl) {
+      activeArtistFilter = artist;
+      document.querySelectorAll('.artist-pill').forEach((b) => {
+        b.classList.remove('bg-[#3f7d54]', 'text-white', 'border-[#3f7d54]');
+        b.classList.add('bg-[#f2fbf5]', 'border', 'border-[#ccebd6]', 'text-[#3f7d54]');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('bg-[#f2fbf5]', 'border', 'border-[#ccebd6]', 'text-[#3f7d54]');
+        btnEl.classList.add('bg-[#3f7d54]', 'text-white', 'border-[#3f7d54]');
+      }
+      renderPublicBatches();
+    }
+
+    function renderPublicBatches() {
+      const container = document.getElementById('batchListContainer');
+      const badge = document.getElementById('batchFilterCountBadge');
+      const list = (appState.batches || []).filter((b) => {
+        const matchCountry = activeCountryFilter === 'ALL' || b.country === activeCountryFilter;
+        const matchArtist = activeArtistFilter === 'ALL' || b.artist === activeArtistFilter;
+        const matchSearch = !activeBatchSearch || String(b.name || '').toLowerCase().includes(activeBatchSearch) || String(b.note || '').toLowerCase().includes(activeBatchSearch);
+        return matchCountry && matchArtist && matchSearch;
+      });
+      if (badge) badge.textContent = `${list.length} Batch`;
+      if (!container) return;
+      if (!list.length) {
+        container.innerHTML = '<div class="text-center text-[12px] text-[#8c6d78] py-6">Belum ada data update batch.</div>';
+        return;
+      }
+      container.innerHTML = list.map((b) => {
+        const prog = Math.max(0, Math.min(100, Number(b.progress) || 0));
+        return `
+          <div class="bg-white border border-[#ffd1e1] rounded-[16px] p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <strong class="font-quicksand text-[14px] text-[#4a353d]">${escapeHtml(b.name)}</strong>
+                <span class="ml-1.5 text-[10.5px] font-bold bg-[#ffe3ed] text-[#f45d92] px-2 py-0.5 rounded-full">${escapeHtml(b.country)} • ${escapeHtml(b.artist)}</span>
+              </div>
+              <span class="text-[11px] font-extrabold text-[#3f7d54] bg-[#f2fbf5] border border-[#ccebd6] px-2.5 py-0.5 rounded-full">${escapeHtml(b.status)}</span>
+            </div>
+            <div class="w-full h-2 bg-[#ffe3ed] rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#ff7aa8] to-[#3f7d54]" style="width:${prog}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-[#8c6d78]">
+              <span>${escapeHtml(b.eta || '')}</span>
+              <span class="font-bold text-[#f45d92]">${prog}%</span>
+            </div>
+            ${b.note ? `<p class="text-[11.5px] text-[#4a353d]">${escapeHtml(b.note)}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function normalizeBuyerKey(raw) {
+      return String(raw || '').trim().toLowerCase().replace(/^@/, '');
+    }
+
+    function ensureBuyerRecord(displayName, avatarUrl = '') {
+      const cleanName = String(displayName || '').trim();
+      const key = normalizeBuyerKey(cleanName);
+      appState.buyerRecords = appState.buyerRecords || [];
+      let rec = appState.buyerRecords.find((r) => r.key === key);
+      if (!rec) {
+        rec = {
+          key,
+          displayName: cleanName.startsWith('@') || /^\d/.test(cleanName) ? cleanName : '@' + cleanName,
+          avatarUrl: avatarUrl || '',
+          remainingPayment: 0,
+          items: []
+        };
+        appState.buyerRecords.push(rec);
+      } else {
+        if (cleanName) rec.displayName = cleanName;
+        if (avatarUrl) rec.avatarUrl = avatarUrl;
+      }
+      return rec;
+    }
+
+    function handleBuyerLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('buyerLineWaInput');
+      const val = String(input?.value || '').trim();
+      if (!val) return;
+      const rec = ensureBuyerRecord(val);
+      currentBuyerState = { name: rec.displayName, key: rec.key };
+      saveAppState();
+      renderBuyerPortal();
+      showToast(`Selamat datang, ${rec.displayName} 🎀`);
+    }
+
+    function handleBuyerLogout() {
+      currentBuyerState = { name: '', key: '' };
+      renderBuyerPortal();
+    }
+
+    function handleBuyerProfilePhotoSelect(event) {
+      const file = event.target?.files?.[0];
+      if (!file || !currentBuyerState.key) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target?.result || '';
+        const rec = ensureBuyerRecord(currentBuyerState.name, dataUrl);
+        rec.avatarUrl = dataUrl;
+        saveAppState();
+        renderBuyerPortal();
+        renderTestimonialsList();
+        showToast('Foto profil buyer diperbarui');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeBuyerProfilePhoto() {
+      if (!currentBuyerState.key) return;
+      const rec = ensureBuyerRecord(currentBuyerState.name, '');
+      rec.avatarUrl = '';
+      saveAppState();
+      renderBuyerPortal();
+      renderTestimonialsList();
+      showToast('Foto profil dihapus');
+    }
+
+    function renderBuyerPortal() {
+      const loginView = document.getElementById('buyerLoginView');
+      const dashView = document.getElementById('buyerDashboardView');
+      renderGuestAdminContacts();
+      renderGuestPoPreview();
+
+      if (!currentBuyerState.key) {
+        if (loginView) loginView.classList.remove('hidden');
+        if (dashView) dashView.classList.add('hidden');
+        return;
+      }
+
+      const rec = ensureBuyerRecord(currentBuyerState.name);
+      if (loginView) loginView.classList.add('hidden');
+      if (dashView) dashView.classList.remove('hidden');
+
+      const nameEl = document.getElementById('buyerDisplayName');
+      if (nameEl) nameEl.textContent = rec.displayName;
+
+      const avatarImg = document.getElementById('buyerProfileAvatarImg');
+      const avatarEmoji = document.getElementById('buyerProfileAvatarEmoji');
+      const removeBtn = document.getElementById('removeBuyerProfilePhotoBtn');
+      if (rec.avatarUrl) {
+        if (avatarImg) { avatarImg.src = rec.avatarUrl; avatarImg.classList.remove('hidden'); }
+        if (avatarEmoji) avatarEmoji.classList.add('hidden');
+        if (removeBtn) removeBtn.classList.remove('hidden');
+      } else {
+        if (avatarImg) { avatarImg.src = ''; avatarImg.classList.add('hidden'); }
+        if (avatarEmoji) avatarEmoji.classList.remove('hidden');
+        if (removeBtn) removeBtn.classList.add('hidden');
+      }
+
+      const remEl = document.getElementById('buyerRemainingAmount');
+      if (remEl) remEl.textContent = formatRupiah(rec.remainingPayment);
+
+      const itemsBox = document.getElementById('buyerItemsList');
+      if (itemsBox) {
+        const items = rec.items || [];
+        if (!items.length) {
+          itemsBox.innerHTML = '<div class="bg-white/90 border border-[#ffd1e1] rounded-[14px] p-3 text-[11.5px] text-[#8c6d78]">Belum ada item tercatat di upnote untuk akun ini.</div>';
+        } else {
+          itemsBox.innerHTML = items.map((it) => `
+            <div class="bg-white border border-[#ffd1e1] rounded-[14px] p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[12.5px] font-bold text-[#4a353d]">${escapeHtml(it.title)}</div>
+                <div class="text-[10.5px] text-[#8c6d78]">${escapeHtml(it.batch || 'PO Aktif')}</div>
+              </div>
+              <span class="text-[10.5px] font-extrabold bg-[#f2fbf5] text-[#3f7d54] border border-[#ccebd6] px-2.5 py-0.5 rounded-full">${escapeHtml(it.status || 'Diproses')}</span>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function handleProofFileSelect(event) {
+      const file = event.target?.files?.[0];
+      const preview = document.getElementById('proofFilePreview');
+      if (!file) {
+        selectedProofBase64 = '';
+        selectedProofFileName = '';
+        if (preview) { preview.src = ''; preview.classList.add('hidden'); }
+        return;
+      }
+      selectedProofFileName = file.name;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        selectedProofBase64 = e.target?.result || '';
+        if (preview && selectedProofBase64) {
+          preview.src = selectedProofBase64;
+          preview.classList.remove('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitPaymentProof() {
+      if (!currentBuyerState.key) {
+        showToast('Silakan login akun buyer terlebih dahulu');
+        return;
+      }
+      if (!selectedProofBase64) {
+        showToast('Pilih file bukti pembayaran terlebih dahulu');
+        return;
+      }
+      appState.uploadedProofs = appState.uploadedProofs || [];
+      appState.uploadedProofs.unshift({
+        id: 'prf_' + Date.now(),
+        buyer: currentBuyerState.name,
+        fileName: selectedProofFileName || 'bukti.jpg',
+        img: selectedProofBase64,
+        time: new Date().toLocaleString('id-ID')
+      });
+      saveAppState();
+
+      selectedProofBase64 = '';
+      selectedProofFileName = '';
+      const fileInput = document.getElementById('proofFileInput');
+      const preview = document.getElementById('proofFilePreview');
+      if (fileInput) fileInput.value = '';
+      if (preview) { preview.src = ''; preview.classList.add('hidden'); }
+
+      renderAdminBuyerPanel();
+      showToast('Bukti pembayaran berhasil dikirim ✓');
+    }
+
+    function toggleAdminMode() {
+      isAdminMode = !isAdminMode;
+      const tabBtn = document.getElementById('fifthNavTabBtn');
+      const tabLabel = document.getElementById('fifthNavTabLabel');
+      const hdrBtn = document.getElementById('headerAdminModeBtn');
+
+      if (isAdminMode) {
+        if (tabLabel) tabLabel.textContent = 'Admin';
+        if (hdrBtn) hdrBtn.textContent = '🎀 Mode Buyer';
+        if (tabBtn) openTab('admin', tabBtn);
+        renderAdminView();
+      } else {
+        if (tabLabel) tabLabel.textContent = 'Buyer';
+        if (hdrBtn) hdrBtn.textContent = '👑 Web Admin';
+        if (tabBtn) openTab('buyer', tabBtn);
+        renderBuyerPortal();
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = String(document.getElementById('adminUsernameInput')?.value || '').trim();
+      const p = String(document.getElementById('adminPasswordInput')?.value || '').trim();
+      const errEl = document.getElementById('adminLoginError');
+
+      const legowoAcc = appState.adminAccounts?.legowo || defaultState.adminAccounts.legowo;
+      const wingsAcc = appState.adminAccounts?.wings || defaultState.adminAccounts.wings;
+
+      if (u === legowoAcc.username && p === legowoAcc.password) {
+        isAdminLoggedIn = true;
+        activeAdminRole = 'legowo';
+        if (errEl) errEl.classList.add('hidden');
+        renderAdminView();
+        showToast('Login admin berhasil');
+        return;
+      }
+
+      if (wingsAcc.enabled && u === wingsAcc.username && p === wingsAcc.password) {
+        isAdminLoggedIn = true;
+        activeAdminRole = 'wings';
+        if (errEl) errEl.classList.add('hidden');
+        renderAdminView();
+        showToast('Login admin tambahan berhasil');
+        return;
+      }
+
+      if (errEl) errEl.classList.remove('hidden');
+    }
+
+    function handleAdminLogout() {
+      isAdminLoggedIn = false;
+      activeAdminRole = '';
+      const uIn = document.getElementById('adminUsernameInput');
+      const pIn = document.getElementById('adminPasswordInput');
+      if (uIn) uIn.value = '';
+      if (pIn) pIn.value = '';
+      renderAdminView();
+    }
+
+    function renderAdminView() {
+      const loginView = document.getElementById('adminLoginView');
+      const dashView = document.getElementById('adminDashboardView');
+      if (!isAdminLoggedIn) {
+        if (loginView) loginView.classList.remove('hidden');
+        if (dashView) dashView.classList.add('hidden');
+        return;
+      }
+      if (loginView) loginView.classList.add('hidden');
+      if (dashView) dashView.classList.remove('hidden');
+
+      const roleBadge = document.getElementById('activeAdminRoleBadge');
+      if (roleBadge) {
+        roleBadge.textContent = activeAdminRole === 'legowo' ? 'Admin Utama' : 'Admin Tambahan';
+      }
+
+      const isLegowo = activeAdminRole === 'legowo';
+      const perms = isLegowo
+        ? { po: true, batch: true, buyer: true, testi: true, branding: true, info: true, accounts: true }
+        : {
+            po: Boolean(appState.adminAccounts?.wings?.permissions?.po),
+            batch: Boolean(appState.adminAccounts?.wings?.permissions?.po),
+            buyer: Boolean(appState.adminAccounts?.wings?.permissions?.buyer),
+            testi: Boolean(appState.adminAccounts?.wings?.permissions?.testi),
+            branding: Boolean(appState.adminAccounts?.wings?.permissions?.po),
+            info: Boolean(appState.adminAccounts?.wings?.permissions?.po),
+            accounts: Boolean(appState.adminAccounts?.wings?.permissions?.accounts)
+          };
+
+      const subtabMap = {
+        'adm-po': perms.po,
+        'adm-batch': perms.batch,
+        'adm-buyer': perms.buyer,
+        'adm-testi': perms.testi,
+        'adm-branding': perms.branding,
+        'adm-info': perms.info,
+        'adm-accounts': perms.accounts
+      };
+
+      document.querySelectorAll('.admin-subtab').forEach((btn) => {
+        const targetId = (btn.getAttribute('onclick') || '').match(/'([^']+)'/)?.[1];
+        if (targetId && Object.prototype.hasOwnProperty.call(subtabMap, targetId)) {
+          btn.classList.toggle('hidden', !subtabMap[targetId]);
+        }
+      });
+
+      const firstAllowed = Object.entries(subtabMap).find(([, allowed]) => Boolean(allowed))?.[0] || 'adm-po';
+      const activePanel = document.querySelector('.admin-panel:not(.hidden)');
+      const activeId = activePanel?.id;
+      if (!activeId || !subtabMap[activeId]) {
+        const targetBtn = Array.from(document.querySelectorAll('.admin-subtab')).find((b) =>
+          (b.getAttribute('onclick') || '').includes(`'${firstAllowed}'`)
+        );
+        openAdminSubTab(firstAllowed, targetBtn);
+      }
+
+      renderAdminPoList();
+      renderAdminBatchAndArrivedPanel();
+      renderAdminBuyerPanel();
+      renderAdminTestiList();
+      renderAdminBrandingPanel();
+      renderAdminInfoPanel();
+      renderAdminAccountsPanel();
+    }
+
+    function renderAdminPoList() {
+      const container = document.getElementById('adminPoManageList');
+      if (!container) return;
+      const items = appState.poList || [];
+      if (!items.length) {
+        container.innerHTML = '<div class="text-[11.5px] text-[#8c6d78] text-center py-3 bg-white rounded-[12px] border border-[#ffd1e1]">Belum ada item PO tersimpan.</div>';
+        return;
+      }
+      container.innerHTML = items.map((item) => {
+        const imgSrc = item.img || DEFAULT_PO_SVG;
+        return `
+          <div class="bg-white border border-[#ffd1e1] rounded-[14px] p-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='${DEFAULT_PO_SVG}';" class="w-12 h-12 rounded-[10px] object-cover border border-[#ffd1e1] shrink-0" />
+              <div class="min-w-0">
+                <div class="text-[12px] font-bold text-[#4a353d] truncate">${escapeHtml(item.title)}</div>
+                <div class="text-[10.5px] text-[#f45d92] font-bold">${formatRupiah(item.price)} • ${escapeHtml(item.country)} • 📦 ${Number(item.orderCount) || 0}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="openAdminEditPo('${escapeHtml(item.id)}')" class="text-[10.5px] font-bold text-[#3f7d54] bg-[#f2fbf5] border border-[#ccebd6] px-2 py-1 rounded-lg cursor-pointer">Edit</button>
+              <button type="button" onclick="adminDeletePo('${escapeHtml(item.id)}')" class="text-[10.5px] font-bold text-[#e11d48] bg-[#fff5f8] border border-[#ffd1e1] px-2 py-1 rounded-lg cursor-pointer">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setArrivedFilter(cat, btnEl) {
+      activeArrivedFilter = cat;
+      document.querySelectorAll('.arrived-pill').forEach((b) => {
+        b.classList.remove('bg-[#ff7aa8]', 'text-white');
+        b.classList.add('bg-white/90', 'border', 'border-[#ffd1e1]', 'text-[#8c6d78]');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('bg-white/90', 'border', 'border-[#ffd1e1]', 'text-[#8c6d78]');
+        btnEl.classList.add('bg-[#ff7aa8]', 'text-white');
+      }
+      renderPublicArrivedPhotos();
+    }
+
+    function renderPublicArrivedPhotos() {
+      const grid = document.getElementById('arrivedGalleryGrid');
+      if (!grid) return;
+      const items = (appState.arrivedPhotos || []).filter((p) => activeArrivedFilter === 'ALL' || p.category === activeArrivedFilter);
+      if (!items.length) {
+        grid.innerHTML = '<div class="col-span-full text-center text-[12px] text-[#8c6d78] py-6">Belum ada foto dokumentasi pada kategori ini.</div>';
+        return;
+      }
+      grid.innerHTML = items.map((p) => {
+        const imgSrc = p.img || DEFAULT_PO_SVG;
+        return `
+          <div onclick="openPhotoLightbox('${escapeHtml(imgSrc)}', '${escapeHtml(p.title)}', '${escapeHtml(p.category)}')"
+               class="bg-white border border-[#ffd1e1] rounded-[14px] overflow-hidden cursor-pointer hover:shadow-sm transition-shadow">
+            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" onerror="this.onerror=null;this.src='${DEFAULT_PO_SVG}';" class="w-full h-32 object-cover" />
+            <div class="p-2">
+              <div class="text-[11.5px] font-bold text-[#4a353d] line-clamp-1">${escapeHtml(p.title)}</div>
+              <div class="text-[10px] text-[#8c6d78] line-clamp-1">${escapeHtml(p.note || '')}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function adminAddOrEditBuyerBill(e) {
+      e.preventDefault();
+      try {
+        const rawHandle = String(document.getElementById('adminBillBuyerHandle')?.value || '').trim();
+        const amount = Math.max(0, Number(document.getElementById('adminBillAmount')?.value) || 0);
+        const itemTitle = String(document.getElementById('adminBillItemTitle')?.value || '').trim();
+        const batchName = String(document.getElementById('adminBillBatch')?.value || '').trim();
+        if (!rawHandle) return;
+
+        const rec = ensureBuyerRecord(rawHandle);
+        rec.remainingPayment = amount;
+        if (itemTitle) {
+          rec.items = rec.items || [];
+          rec.items.unshift({
+            id: 'itm_' + Date.now(),
+            title: itemTitle,
+            batch: batchName || 'PO Aktif',
+            status: 'Ready to checkout'
+          });
+        }
+        saveAppState();
+        e.target.reset();
+        renderAdminBuyerPanel();
+        if (currentBuyerState.key === rec.key) renderBuyerPortal();
+        showToast('Tagihan buyer disimpan ✓');
+      } catch (err) {
+        showToast('Gagal menyimpan tagihan buyer');
+      }
+    }
+
+    function adminUpdateBuyerItemStatus(buyerKey, itemId, newStatus) {
+      const rec = (appState.buyerRecords || []).find((r) => r.key === buyerKey);
+      if (!rec) return;
+      const it = (rec.items || []).find((x) => x.id === itemId);
+      if (!it) return;
+      it.status = newStatus;
+      saveAppState();
+      renderAdminBuyerPanel();
+      if (currentBuyerState.key === buyerKey) renderBuyerPortal();
+      showToast('Status item diperbarui');
+    }
+
+    function adminDeleteProof(proofId) {
+      appState.uploadedProofs = (appState.uploadedProofs || []).filter((p) => p.id !== proofId);
+      saveAppState();
+      renderAdminBuyerPanel();
+      showToast('Bukti pembayaran dihapus');
+    }
+
+    function renderAdminBuyerPanel() {
+      const listEl = document.getElementById('adminBuyerManageList');
+      if (listEl) {
+        const buyers = appState.buyerRecords || [];
+        listEl.innerHTML = buyers.length
+          ? buyers.map((b) => `
+              <div class="bg-white border border-[#ffd1e1] rounded-[14px] p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-[12.5px] text-[#4a353d]">${escapeHtml(b.displayName)}</strong>
+                  <span class="text-[12px] font-extrabold text-[#f45d92]">Sisa: ${formatRupiah(b.remainingPayment)}</span>
+                </div>
+                <div class="space-y-1.5">
+                  ${(b.items || []).map((it) => `
+                    <div class="flex items-center justify-between gap-2 bg-[#fff9fb] border border-[#ffd1e1] rounded-[10px] px-2.5 py-1.5 text-[11px]">
+                      <span class="truncate font-semibold text-[#4a353d]">${escapeHtml(it.title)}</span>
+                      <select onchange="adminUpdateBuyerItemStatus('${escapeHtml(b.key)}', '${escapeHtml(it.id)}', this.value)" class="py-0.5 px-2 rounded border border-[#ffd1e1] bg-white text-[10.5px]">
+                        <option value="Ready to checkout" ${it.status === 'Ready to checkout' ? 'selected' : ''}>Ready to checkout</option>
+                        <option value="Shipped" ${it.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
+                        <option value="Cancelled" ${it.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                      </select>
+                    </div>
+                  `).join('') || '<div class="text-[10.5px] text-[#8c6d78]">Belum ada item.</div>'}
+                </div>
+              </div>
+            `).join('')
+          : '<div class="text-[11.5px] text-[#8c6d78] text-center py-3 bg-white rounded-[12px] border border-[#ffd1e1]">Belum ada tagihan buyer tercatat.</div>';
+      }
+
+      const proofsEl = document.getElementById('adminUploadedProofsList');
+      if (proofsEl) {
+        const proofs = appState.uploadedProofs || [];
+        if (!proofs.length) {
+          proofsEl.innerHTML = '<div class="text-[11px] text-[#8c6d78]">Belum ada bukti pembayaran masuk.</div>';
+        } else {
+          proofsEl.innerHTML = proofs.map((p) => `
+            <div class="bg-white border border-[#ffd1e1] rounded-[12px] p-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="${escapeHtml(p.img || DEFAULT_PO_SVG)}" alt="Bukti" onclick="openPhotoLightbox('${escapeHtml(p.img || DEFAULT_PO_SVG)}', 'Bukti ${escapeHtml(p.buyer)}', 'BUKTI BAYAR')" class="w-12 h-12 rounded-lg object-cover border border-[#ffd1e1] cursor-pointer shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-[11.5px] font-bold text-[#4a353d] truncate">${escapeHtml(p.buyer)}</div>
+                  <div class="text-[10px] text-[#8c6d78] truncate">${escapeHtml(p.fileName)} • ${escapeHtml(p.time || '')}</div>
+                </div>
+              </div>
+              <button type="button" onclick="adminDeleteProof('${escapeHtml(p.id)}')" class="text-[10.5px] font-bold text-[#e11d48] bg-[#fff5f8] border border-[#ffd1e1] px-2 py-1 rounded-lg cursor-pointer shrink-0">Hapus</button>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function adminSaveTestiReply(testiId) {
+      const idx = (appState.testimonials || []).findIndex((t) => t.id === testiId);
+      if (idx === -1) return;
+      const val = String(document.getElementById('admTestiReplyInput_' + testiId)?.value || '').trim();
+      appState.testimonials[idx].reply = val;
+      saveAppState();
+      renderTestimonialsList();
+      renderAdminTestiList();
+      showToast('Balasan testimoni disimpan ✓');
+    }
+
+    function adminDeleteTesti(testiId) {
+      appState.testimonials = (appState.testimonials || []).filter((t) => t.id !== testiId);
+      saveAppState();
+      renderTestimonialsList();
+      renderAdminTestiList();
+      showToast('Testimoni dihapus');
+    }
+
+    function renderAdminTestiList() {
+      const container = document.getElementById('adminTestiManageList');
+      if (!container) return;
+      const list = appState.testimonials || [];
+      if (!list.length) {
+        container.innerHTML = '<div class="text-[11.5px] text-[#8c6d78] text-center py-4 bg-white rounded-[14px] border border-[#ffd1e1]">Belum ada ulasan testimoni.</div>';
+        return;
+      }
+      container.innerHTML = list.map((t) => `
+        <div class="bg-white border border-[#ffd1e1] rounded-[14px] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-[12px] text-[#4a353d]">${escapeHtml(t.buyerName)}</strong>
+            <button type="button" onclick="adminDeleteTesti('${escapeHtml(t.id)}')" class="text-[10.5px] font-bold text-[#e11d48] bg-[#fff5f8] border border-[#ffd1e1] px-2 py-0.5 rounded-lg cursor-pointer">Hapus</button>
+          </div>
+          <p class="text-[11.5px] text-[#4a353d]">${escapeHtml(t.text)}</p>
+          <div class="flex gap-1.5">
+            <input type="text" id="admTestiReplyInput_${escapeHtml(t.id)}" value="${escapeHtml(t.reply || '')}" placeholder="Tulis balasan admin..." class="flex-1 py-1.5 px-2.5 rounded-[8px] border border-[#ffd1e1] text-[11.5px]" />
+            <button type="button" onclick="adminSaveTestiReply('${escapeHtml(t.id)}')" class="bg-[#3f7d54] text-white text-[11px] font-bold px-3 py-1.5 rounded-[8px] cursor-pointer">Balas</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openAdminSubTab(panelId, btnEl) {
+      document.querySelectorAll('.admin-panel').forEach((p) => p.classList.add('hidden'));
+      const target = document.getElementById(panelId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.admin-subtab').forEach((b) => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function handleNewPoFileSelect(event) {
+      const file = event.target?.files?.[0];
+      const wrap = document.getElementById('newPoFilePreviewWrap');
+      const img = document.getElementById('newPoFilePreviewImg');
+      if (!file) {
+        pendingNewPoFileDataUrl = '';
+        if (wrap) wrap.classList.add('hidden');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        pendingNewPoFileDataUrl = e.target?.result || '';
+        if (img && pendingNewPoFileDataUrl) img.src = pendingNewPoFileDataUrl;
+        if (wrap) wrap.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function adminAddPo(e) {
+      e.preventDefault();
+      try {
+        const title = String(document.getElementById('newPoTitle')?.value || '').trim();
+        const country = document.getElementById('newPoCountry')?.value || 'China';
+        const price = Number(document.getElementById('newPoPrice')?.value) || 0;
+        const note = String(document.getElementById('newPoNote')?.value || '').trim();
+        const orderCount = Math.max(0, Number(document.getElementById('newPoOrderCount')?.value) || 0);
+        const contactId = document.getElementById('newPoAdmin')?.value || 'adm_1';
+        const isNewest = Boolean(document.getElementById('newPoIsNewest')?.checked);
+        const isPopular = Boolean(document.getElementById('newPoIsPopular')?.checked);
+        const urlVal = String(document.getElementById('newPoImg')?.value || '').trim();
+        const finalImg = pendingNewPoFileDataUrl || urlVal || DEFAULT_PO_SVG;
+
+        appState.poList = appState.poList || [];
+        appState.poList.unshift({
+          id: 'po_' + Date.now(),
+          title,
+          country,
+          price,
+          note,
+          contactId,
+          orderCount,
+          isNewest,
+          isPopular,
+          img: finalImg
+        });
+        saveAppState();
+
+        e.target.reset();
+        pendingNewPoFileDataUrl = '';
+        const wrap = document.getElementById('newPoFilePreviewWrap');
+        if (wrap) wrap.classList.add('hidden');
+
+        renderAllPoViews();
+        renderAdminPoList();
+        showToast('Item PO berhasil ditambahkan 🛍️');
+      } catch (err) {
+        showToast('Gagal menambah item PO');
+      }
+    }
+
+    function openAdminEditPo(poId) {
+      const item = (appState.poList || []).find((p) => p.id === poId);
+      if (!item) return;
+      pendingEditPoFileDataUrl = '';
+      document.getElementById('editPoId').value = item.id;
+      document.getElementById('editPoTitle').value = item.title;
+      document.getElementById('editPoCountry').value = item.country;
+      document.getElementById('editPoPrice').value = item.price;
+      document.getElementById('editPoNote').value = item.note;
+      document.getElementById('editPoOrderCount').value = item.orderCount || 0;
+      document.getElementById('editPoImgUrl').value = (item.img && !item.img.startsWith('data:')) ? item.img : '';
+      const box = document.getElementById('adminEditPoBox');
+      if (box) box.classList.remove('hidden');
+    }
+
+    function closeAdminEditPo() {
+      pendingEditPoFileDataUrl = '';
+      const box = document.getElementById('adminEditPoBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    function handleEditPoFileSelect(event) {
+      const file = event.target?.files?.[0];
+      if (!file) {
+        pendingEditPoFileDataUrl = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        pendingEditPoFileDataUrl = e.target?.result || '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function adminSaveEditedPo() {
+      const poId = document.getElementById('editPoId')?.value;
+      const idx = (appState.poList || []).findIndex((p) => p.id === poId);
+      if (idx === -1) return;
+
+      const urlVal = String(document.getElementById('editPoImgUrl')?.value || '').trim();
+      appState.poList[idx] = {
+        ...appState.poList[idx],
+        title: String(document.getElementById('editPoTitle')?.value || '').trim(),
+        country: document.getElementById('editPoCountry')?.value || 'China',
+        price: Number(document.getElementById('editPoPrice')?.value) || 0,
+        note: String(document.getElementById('editPoNote')?.value || '').trim(),
+        orderCount: Math.max(0, Number(document.getElementById('editPoOrderCount')?.value) || 0),
+        img: pendingEditPoFileDataUrl || urlVal || appState.poList[idx].img || DEFAULT_PO_SVG
+      };
+      saveAppState();
+      closeAdminEditPo();
+      renderAllPoViews();
+      renderAdminPoList();
+      showToast('Perubahan PO disimpan ✓');
+    }
+
+    function adminDeletePo(poId) {
+      appState.poList = (appState.poList || []).filter((p) => p.id !== poId);
+      saveAppState();
+      renderAllPoViews();
+      renderAdminPoList();
+      showToast('Item PO dihapus');
+    }
+
+    function handleNewArrivedFileSelect(event) {
+      const file = event.target?.files?.[0];
+      if (!file) {
+        pendingNewArrivedFileDataUrl = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        pendingNewArrivedFileDataUrl = e.target?.result || '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function copyTextSilently(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+    }
+
+    function syncBatchArrivedToDrive(openFolder = false, latestLabel = '') {
+      const payload = {
+        store: appState.branding?.storeName || 'Matchallie GO',
+        driveFolder: BATCH_ARRIVED_DRIVE_URL,
+        syncedAt: new Date().toISOString(),
+        batches: (appState.batches || []).map((b) => ({
+          ...b,
+          driveUrl: b.driveUrl || BATCH_ARRIVED_DRIVE_URL
+        })),
+        arrivedPhotos: (appState.arrivedPhotos || []).map((a) => ({
+          id: a.id,
+          title: a.title,
+          category: a.category,
+          note: a.note,
+          driveUrl: a.driveUrl || BATCH_ARRIVED_DRIVE_URL
+        }))
+      };
+
+      try {
+        localStorage.setItem('matchallie_drive_archive_sync', JSON.stringify(payload));
+      } catch (e) {}
+
+      const summaryLines = [
+        `[${payload.store}] Auto-Sync Batch & Arrived (${new Date().toLocaleString('id-ID')})`,
+        latestLabel ? `Update: ${latestLabel}` : '',
+        `Folder Drive: ${BATCH_ARRIVED_DRIVE_URL}`,
+        `Total Batch: ${payload.batches.length} | Total Foto Arrived: ${payload.arrivedPhotos.length}`
+      ].filter(Boolean).join('\n');
+
+      copyTextSilently(summaryLines);
+
+      if (openFolder) {
+        window.open(BATCH_ARRIVED_DRIVE_URL, '_blank', 'noopener,noreferrer');
+        showToast('Arsip disalin & folder Google Drive dibuka ☁️');
+      }
+    }
+
+    function adminAddBatch(e) {
+      e.preventDefault();
+      try {
+        const name = String(document.getElementById('newBatchName')?.value || '').trim();
+        const country = document.getElementById('newBatchCountry')?.value || 'China';
+        const artist = document.getElementById('newBatchArtist')?.value || 'ENHYPEN';
+        const status = document.getElementById('newBatchStatus')?.value || 'Ordered';
+        const progress = Math.max(0, Math.min(100, Number(document.getElementById('newBatchProgress')?.value) || 0));
+        const eta = String(document.getElementById('newBatchEta')?.value || '').trim();
+        const note = String(document.getElementById('newBatchNote')?.value || '').trim();
+        if (!name) return;
+
+        appState.batches = appState.batches || [];
+        appState.batches.unshift({
+          id: 'b_' + Date.now(),
+          name,
+          country,
+          artist,
+          status,
+          progress,
+          eta,
+          note,
+          driveUrl: BATCH_ARRIVED_DRIVE_URL,
+          syncedAt: new Date().toISOString()
+        });
+        saveAppState();
+        syncBatchArrivedToDrive(false, `Batch ${name} (${status} - ${progress}%)`);
+        e.target.reset();
+        renderPublicBatches();
+        renderAdminBatchAndArrivedPanel();
+        showToast('Batch disimpan & auto-sync ke folder Drive ☁️');
+      } catch (err) {
+        showToast('Gagal menyimpan batch');
+      }
+    }
+
+    function adminUpdateBatchQuick(batchId) {
+      const idx = (appState.batches || []).findIndex((b) => b.id === batchId);
+      if (idx === -1) return;
+      const statusVal = document.getElementById('admBatchStatus_' + batchId)?.value || appState.batches[idx].status;
+      const progVal = Math.max(0, Math.min(100, Number(document.getElementById('admBatchProg_' + batchId)?.value) || 0));
+      appState.batches[idx].status = statusVal;
+      appState.batches[idx].progress = progVal;
+      appState.batches[idx].driveUrl = BATCH_ARRIVED_DRIVE_URL;
+      appState.batches[idx].syncedAt = new Date().toISOString();
+      saveAppState();
+      syncBatchArrivedToDrive(false, `Update ${appState.batches[idx].name} (${statusVal} - ${progVal}%)`);
+      renderPublicBatches();
+      renderAdminBatchAndArrivedPanel();
+      showToast('Status batch diperbarui & auto-sync Drive ☁️');
+    }
+
+    function adminDeleteBatch(batchId) {
+      appState.batches = (appState.batches || []).filter((b) => b.id !== batchId);
+      saveAppState();
+      syncBatchArrivedToDrive(false, 'Hapus data batch');
+      renderPublicBatches();
+      renderAdminBatchAndArrivedPanel();
+      showToast('Batch dihapus & arsip Drive diperbarui');
+    }
+
+    function adminAddArrivedPhoto(e) {
+      e.preventDefault();
+      try {
+        const title = String(document.getElementById('newArrivedTitle')?.value || '').trim();
+        const category = document.getElementById('newArrivedCategory')?.value || 'Proof CO';
+        const note = String(document.getElementById('newArrivedNote')?.value || '').trim();
+        const urlVal = String(document.getElementById('newArrivedImgUrl')?.value || '').trim();
+        const img = pendingNewArrivedFileDataUrl || urlVal || DEFAULT_PO_SVG;
+        if (!title) return;
+
+        appState.arrivedPhotos = appState.arrivedPhotos || [];
+        appState.arrivedPhotos.unshift({
+          id: 'arr_' + Date.now(),
+          title,
+          category,
+          note,
+          img,
+          driveUrl: BATCH_ARRIVED_DRIVE_URL,
+          syncedAt: new Date().toISOString()
+        });
+        saveAppState();
+        syncBatchArrivedToDrive(false, `Foto Arrived: ${title} (${category})`);
+        e.target.reset();
+        pendingNewArrivedFileDataUrl = '';
+        renderPublicArrivedPhotos();
+        renderAdminBatchAndArrivedPanel();
+        showToast('Foto arrived disimpan & auto-sync ke folder Drive ☁️');
+      } catch (err) {
+        showToast('Gagal menambah foto arrived');
+      }
+    }
+
+    function adminDeleteArrivedPhoto(arrId) {
+      appState.arrivedPhotos = (appState.arrivedPhotos || []).filter((a) => a.id !== arrId);
+      saveAppState();
+      syncBatchArrivedToDrive(false, 'Hapus foto arrived');
+      renderPublicArrivedPhotos();
+      renderAdminBatchAndArrivedPanel();
+      showToast('Foto arrived dihapus & arsip Drive diperbarui');
+    }
+
+    function renderAdminBatchAndArrivedPanel() {
+      const batchListEl = document.getElementById('adminBatchManageList');
+      if (batchListEl) {
+        const batches = appState.batches || [];
+        batchListEl.innerHTML = batches.length
+          ? batches.map((b) => `
+              <div class="bg-white border border-[#ffd1e1] rounded-[14px] p-2.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <strong class="text-[12px] text-[#4a353d]">${escapeHtml(b.name)} (${escapeHtml(b.country)} • ${escapeHtml(b.artist)})</strong>
+                    <a href="${escapeHtml(b.driveUrl || BATCH_ARRIVED_DRIVE_URL)}" target="_blank" rel="noopener noreferrer" class="ml-1.5 text-[10px] font-bold text-[#3f7d54] underline">☁️ Drive ↗</a>
+                  </div>
+                  <button type="button" onclick="adminDeleteBatch('${escapeHtml(b.id)}')" class="text-[10.5px] font-bold text-[#e11d48] bg-[#fff5f8] border border-[#ffd1e1] px-2 py-0.5 rounded-lg cursor-pointer">Hapus</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <select id="admBatchStatus_${escapeHtml(b.id)}" class="py-1 px-2 rounded-[8px] border border-[#ffd1e1] text-[11px] bg-[#fffcfd]">
+                    <option value="Ordered" ${b.status === 'Ordered' ? 'selected' : ''}>Ordered</option>
+                    <option value="On Shopping" ${b.status === 'On Shopping' ? 'selected' : ''}>On Shopping</option>
+                    <option value="Bea Cukai" ${b.status === 'Bea Cukai' ? 'selected' : ''}>Bea Cukai</option>
+                    <option value="Arrived" ${b.status === 'Arrived' ? 'selected' : ''}>Arrived</option>
+                  </select>
+                  <input type="number" id="admBatchProg_${escapeHtml(b.id)}" min="0" max="100" value="${Number(b.progress) || 0}" class="w-16 py-1 px-2 rounded-[8px] border border-[#ffd1e1] text-[11px]" />
+                  <button type="button" onclick="adminUpdateBatchQuick('${escapeHtml(b.id)}')" class="bg-[#3f7d54] text-white text-[11px] font-bold px-2.5 py-1 rounded-[8px] cursor-pointer">Update</button>
+                </div>
+              </div>
+            `).join('')
+          : '<div class="text-[11.5px] text-[#8c6d78] text-center py-2.5 bg-white rounded-[12px] border border-[#ffd1e1]">Belum ada batch tersimpan.</div>';
+      }
+
+      const arrListEl = document.getElementById('adminArrivedManageList');
+      if (arrListEl) {
+        const arrs = appState.arrivedPhotos || [];
+        arrListEl.innerHTML = arrs.length
+          ? arrs.map((a) => `
+              <div class="bg-white border border-[#ffd1e1] rounded-[12px] p-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="${escapeHtml(a.img || DEFAULT_PO_SVG)}" alt="${escapeHtml(a.title)}" class="w-10 h-10 rounded-lg object-cover border border-[#ffd1e1] shrink-0" />
+                  <div class="min-w-0">
+                    <div class="text-[11.5px] font-bold text-[#4a353d] truncate">${escapeHtml(a.title)}</div>
+                    <div class="text-[10px] text-[#8c6d78]">${escapeHtml(a.category)} • <a href="${escapeHtml(a.driveUrl || BATCH_ARRIVED_DRIVE_URL)}" target="_blank" rel="noopener noreferrer" class="text-[#3f7d54] font-bold underline">☁️ Drive ↗</a></div>
+                  </div>
+                </div>
+                <button type="button" onclick="adminDeleteArrivedPhoto('${escapeHtml(a.id)}')" class="text-[10.5px] font-bold text-[#e11d48] bg-[#fff5f8] border border-[#ffd1e1] px-2 py-0.5 rounded-lg cursor-pointer shrink-0">Hapus</button>
+              </div>
+            `).join('')
+          : '<div class="text-[11.5px] text-[#8c6d78] text-center py-2.5 bg-white rounded-[12px] border border-[#ffd1e1]">Belum ada foto arrived tersimpan.</div>';
+      }
+    }
+
+    function handleAdminLogoFileSelect(event) {
+      const file = event.target?.files?.[0];
+      if (!file) {
+        pendingLogoFileDataUrl = '';
+        syncAdminLogoPreview();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        pendingLogoFileDataUrl = e.target?.result || '';
+        syncAdminLogoPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function syncAdminLogoPreview() {
+      const preview = document.getElementById('adminLogoPreviewImg');
+      const urlVal = String(document.getElementById('adminLogoUrlInput')?.value || '').trim();
+      const src = pendingLogoFileDataUrl || urlVal || appState.branding?.logoUrl || DEFAULT_LOGO_FALLBACK;
+      if (preview) {
+        preview.src = src;
+        preview.onerror = function () {
+          this.onerror = null;
+          this.src = DEFAULT_LOGO_FALLBACK;
+        };
+      }
+    }
+
+    function adminSaveBranding() {
+      const storeNameVal = String(document.getElementById('adminStoreNameInput')?.value || '').trim();
+      const urlVal = String(document.getElementById('adminLogoUrlInput')?.value || '').trim();
+      appState.branding = appState.branding || { storeName: 'Matchallie GO', logoUrl: DEFAULT_LOGO_FALLBACK, contacts: [] };
+      if (storeNameVal) appState.branding.storeName = storeNameVal;
+      if (pendingLogoFileDataUrl) {
+        appState.branding.logoUrl = pendingLogoFileDataUrl;
+      } else if (urlVal) {
+        appState.branding.logoUrl = urlVal;
+      }
+      saveAppState();
+      pendingLogoFileDataUrl = '';
+      applyBrandingToUI();
+      syncAdminLogoPreview();
+      renderBuyerPortal();
+      showToast('Logo & nama toko diperbarui ke seluruh buyer & iOS ✓');
+    }
+
+    function adminResetLogoDefault() {
+      pendingLogoFileDataUrl = '';
+      const fileIn = document.getElementById('adminLogoFileInput');
+      const urlIn = document.getElementById('adminLogoUrlInput');
+      if (fileIn) fileIn.value = '';
+      if (urlIn) urlIn.value = '';
+      appState.branding.logoUrl = DEFAULT_LOGO_FALLBACK;
+      saveAppState();
+      applyBrandingToUI();
+      syncAdminLogoPreview();
+      renderBuyerPortal();
+      showToast('Logo direset ke gambar utama');
+    }
+
+    function renderAdminContactsEditor() {
+      const box = document.getElementById('adminContactsEditorList');
+      if (!box) return;
+      if (!Array.isArray(draftAdminContacts) || !draftAdminContacts.length) {
+        draftAdminContacts = JSON.parse(JSON.stringify(appState.branding?.contacts || []));
+      }
+      box.innerHTML = draftAdminContacts.map((c, idx) => `
+        <div class="bg-white border border-[#ffd1e1] rounded-[12px] p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] font-bold text-[#8c6d78]">Contact Admin ${idx + 1}</span>
+            ${draftAdminContacts.length > 1
+              ? `<button type="button" onclick="adminRemoveContactRow(${idx})" class="text-[10.5px] font-bold text-[#e11d48] cursor-pointer">Hapus</button>`
+              : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            <input type="text" value="${escapeHtml(c.label)}" oninput="draftAdminContacts[${idx}].label = this.value;" placeholder="Label (misal: Contact Admin 1)" class="py-1.5 px-2.5 rounded-[8px] border border-[#ffd1e1] text-[11.5px]" />
+            <input type="text" value="${escapeHtml(c.lineId)}" oninput="draftAdminContacts[${idx}].lineId = this.value;" placeholder="ID Chat Admin" class="py-1.5 px-2.5 rounded-[8px] border border-[#ffd1e1] text-[11.5px]" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function adminAddContactRow() {
+      const nextNum = (draftAdminContacts?.length || 0) + 1;
+      draftAdminContacts.push({
+        id: 'adm_' + Date.now() + '_' + nextNum,
+        label: `Contact Admin ${nextNum}`,
+        lineId: ''
+      });
+      renderAdminContactsEditor();
+    }
+
+    function adminRemoveContactRow(idx) {
+      if (draftAdminContacts.length <= 1) return;
+      draftAdminContacts.splice(idx, 1);
+      renderAdminContactsEditor();
+    }
+
+    function adminSaveContacts() {
+      const cleaned = (draftAdminContacts || [])
+        .map((c, idx) => ({
+          id: c.id || `adm_${idx + 1}`,
+          label: String(c.label || `Contact Admin ${idx + 1}`).trim() || `Contact Admin ${idx + 1}`,
+          lineId: String(c.lineId || '').trim()
+        }));
+      if (!cleaned.length) {
+        showToast('Minimal harus ada 1 kontak admin');
+        return;
+      }
+      appState.branding.contacts = cleaned;
+      draftAdminContacts = JSON.parse(JSON.stringify(cleaned));
+      saveAppState();
+      applyBrandingToUI();
+      renderAllPoViews();
+      showToast('Kontak admin tersimpan ✓');
+    }
+
+    function renderAdminBrandingPanel() {
+      const nameIn = document.getElementById('adminStoreNameInput');
+      const urlIn = document.getElementById('adminLogoUrlInput');
+      if (nameIn) nameIn.value = appState.branding?.storeName || 'Matchallie GO';
+      if (urlIn && !pendingLogoFileDataUrl) {
+        const curLogo = String(appState.branding?.logoUrl || '');
+        urlIn.value = (curLogo && !curLogo.startsWith('data:') && curLogo !== DEFAULT_LOGO_FALLBACK)
+          ? curLogo
+          : '';
+      }
+      syncAdminLogoPreview();
+      draftAdminContacts = JSON.parse(JSON.stringify(appState.branding?.contacts || []));
+      renderAdminContactsEditor();
+    }
+
+    function renderAdminInfoPanel() {
+      const rates = appState.defaultRates || defaultState.defaultRates;
+      if (document.getElementById('admRateChina')) document.getElementById('admRateChina').value = rates.China ?? 2450;
+      if (document.getElementById('admRateKorea')) document.getElementById('admRateKorea').value = rates.Korea ?? 12.5;
+      if (document.getElementById('admRateThailand')) document.getElementById('admRateThailand').value = rates.Thailand ?? 485;
+      if (document.getElementById('admRateJepang')) document.getElementById('admRateJepang').value = rates.Jepang ?? 112;
+
+      const listEl = document.getElementById('adminNotifManageList');
+      if (listEl) {
+        const notifs = appState.notifications || [];
+        listEl.innerHTML = notifs.length
+          ? notifs.map((n) => `
+              <div class="bg-white border border-[#ffd1e1] rounded-[12px] p-2.5 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11.5px] font-bold text-[#4a353d]">${escapeHtml(n.title)}</div>
+                  <div class="text-[10.5px] text-[#8c6d78]">${escapeHtml(n.desc)}</div>
+                </div>
+                <button type="button" onclick="adminDeleteNotification('${escapeHtml(n.id)}')" class="text-[10.5px] font-bold text-[#e11d48] bg-[#fff5f8] border border-[#ffd1e1] px-2 py-0.5 rounded-lg cursor-pointer shrink-0">Hapus</button>
+              </div>
+            `).join('')
+          : '<div class="text-[11px] text-[#8c6d78] text-center py-2.5 bg-white rounded-[12px] border border-[#ffd1e1]">Belum ada notifikasi.</div>';
+      }
+    }
+
+    function adminSaveRates() {
+      appState.defaultRates = {
+        China: Number(document.getElementById('admRateChina')?.value) || 2450,
+        Korea: Number(document.getElementById('admRateKorea')?.value) || 12.5,
+        Thailand: Number(document.getElementById('admRateThailand')?.value) || 485,
+        Jepang: Number(document.getElementById('admRateJepang')?.value) || 112
+      };
+      saveAppState();
+      updateDefaultRate();
+      showToast('Kurs kalkulator diperbarui ✓');
+    }
+
+    function adminAddNotification(e) {
+      e.preventDefault();
+      const tag = String(document.getElementById('newNotifTag')?.value || 'INFO').trim() || 'INFO';
+      const title = String(document.getElementById('newNotifTitle')?.value || '').trim();
+      const desc = String(document.getElementById('newNotifDesc')?.value || '').trim();
+      if (!title || !desc) return;
+
+      appState.notifications = appState.notifications || [];
+      appState.notifications.unshift({
+        id: 'n_' + Date.now(),
+        time: 'Baru saja',
+        tag,
+        title,
+        desc,
+        unread: true
+      });
+      saveAppState();
+      e.target.reset();
+      renderNotifications();
+      renderAdminInfoPanel();
+      showToast('Notifikasi ditambahkan 🔔');
+    }
+
+    function adminDeleteNotification(notifId) {
+      appState.notifications = (appState.notifications || []).filter((n) => n.id !== notifId);
+      saveAppState();
+      renderNotifications();
+      renderAdminInfoPanel();
+      showToast('Notifikasi dihapus');
+    }
+
+    function renderAdminAccountsPanel() {
+      const isLegowo = activeAdminRole === 'legowo';
+      const ownBox = document.getElementById('legowoOwnAccountBox');
+      const controls = document.getElementById('wingsLegowoControls');
+      const readonlyNotice = document.getElementById('wingsReadonlyNotice');
+
+      if (ownBox) ownBox.classList.toggle('hidden', !isLegowo);
+      if (controls) controls.classList.toggle('hidden', !isLegowo);
+      if (readonlyNotice) readonlyNotice.classList.toggle('hidden', isLegowo);
+
+      const wings = appState.adminAccounts?.wings || defaultState.adminAccounts.wings;
+      const badge = document.getElementById('wingsAccessStatusBadge');
+      if (badge) badge.textContent = wings.enabled ? 'Aktif' : 'Nonaktif';
+
+      const enabledChk = document.getElementById('wingsEnabledChk');
+      const uIn = document.getElementById('wingsUsernameInput');
+      const pIn = document.getElementById('wingsPasswordInput');
+      if (enabledChk) enabledChk.checked = Boolean(wings.enabled);
+      if (uIn) uIn.value = wings.username || '';
+      if (pIn) pIn.value = wings.password || '';
+
+      const perms = wings.permissions || {};
+      if (document.getElementById('wingsPermPo')) document.getElementById('wingsPermPo').checked = Boolean(perms.po);
+      if (document.getElementById('wingsPermBuyer')) document.getElementById('wingsPermBuyer').checked = Boolean(perms.buyer);
+      if (document.getElementById('wingsPermTesti')) document.getElementById('wingsPermTesti').checked = Boolean(perms.testi);
+      if (document.getElementById('wingsPermAccounts')) document.getElementById('wingsPermAccounts').checked = Boolean(perms.accounts);
+
+      renderWingsFeaturePreview();
+    }
+
+    function renderWingsFeaturePreview() {
+      const listEl = document.getElementById('wingsFeaturePreviewList');
+      if (!listEl) return;
+      const activeItems = [];
+      if (document.getElementById('wingsPermPo')?.checked) activeItems.push('🛍️ Katalog PO');
+      if (document.getElementById('wingsPermBuyer')?.checked) activeItems.push('🧾 Buyer & Bukti');
+      if (document.getElementById('wingsPermTesti')?.checked) activeItems.push('💌 Testimoni');
+      if (document.getElementById('wingsPermAccounts')?.checked) activeItems.push('🔐 Akun & Wings');
+
+      if (!activeItems.length) {
+        listEl.innerHTML = '<span class="text-[#8c6d78]">Belum ada fitur dipilih.</span>';
+        return;
+      }
+      listEl.innerHTML = activeItems.map((label) =>
+        `<span class="bg-[#f2fbf5] border border-[#ccebd6] text-[#3f7d54] font-bold px-2.5 py-0.5 rounded-full">${label}</span>`
+      ).join('');
+    }
+
+    function adminUpdateLegowoAccount(e) {
+      e.preventDefault();
+      if (activeAdminRole !== 'legowo') return;
+      const oldPass = String(document.getElementById('legowoOldPassInput')?.value || '');
+      const newUser = String(document.getElementById('legowoNewUsernameInput')?.value || '').trim();
+      const newPass = String(document.getElementById('legowoNewPassInput')?.value || '');
+
+      const legowoAcc = appState.adminAccounts.legowo;
+      if (oldPass !== legowoAcc.password) {
+        showToast('Password terdulu tidak sesuai');
+        return;
+      }
+      if (!newUser) {
+        showToast('Username baru tidak boleh kosong');
+        return;
+      }
+
+      legowoAcc.username = newUser;
+      if (newPass) legowoAcc.password = newPass;
+      saveAppState();
+
+      document.getElementById('legowoOldPassInput').value = '';
+      document.getElementById('legowoNewPassInput').value = '';
+      showToast('Akun utama berhasil diperbarui ✓');
+    }
+
+    function adminSaveWingsAccess() {
+      if (activeAdminRole !== 'legowo') return;
+      const enabled = Boolean(document.getElementById('wingsEnabledChk')?.checked);
+      const uVal = String(document.getElementById('wingsUsernameInput')?.value || '').trim();
+      const pVal = String(document.getElementById('wingsPasswordInput')?.value || '');
+
+      appState.adminAccounts.wings = {
+        enabled,
+        username: uVal || appState.adminAccounts.wings.username || 'wings',
+        password: pVal || appState.adminAccounts.wings.password || 'wings123',
+        permissions: {
+          po: Boolean(document.getElementById('wingsPermPo')?.checked),
+          buyer: Boolean(document.getElementById('wingsPermBuyer')?.checked),
+          testi: Boolean(document.getElementById('wingsPermTesti')?.checked),
+          accounts: Boolean(document.getElementById('wingsPermAccounts')?.checked)
+        }
+      };
+      saveAppState();
+      renderAdminAccountsPanel();
+      showToast('Pengaturan admin tambahan disimpan ✓');
+    }
+
+    function resetAllWebsiteData() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      appState = JSON.parse(JSON.stringify(defaultState));
+      applyBrandingToUI();
+      renderAllPoViews();
+      renderPublicBatches();
+      renderPublicArrivedPhotos();
+      renderBuyerPortal();
+      renderAdminView();
+      renderNotifications();
+      showToast('Data website dikosongkan ke awal');
+    }
+
+    function openTab(tabName, btnEl) {
+      document.querySelectorAll('.tab-section').forEach((sec) => sec.classList.add('hidden'));
+      const target = document.getElementById(tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+      if (btnEl) {
+        btnEl.classList.add('active');
+      } else {
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const mapIdx = { home: 0, calc: 1, po: 2, batch: 3, arrived: 4, buyer: 5, admin: 5 };
+        const idx = mapIdx[tabName];
+        if (typeof idx === 'number' && navBtns[idx]) navBtns[idx].classList.add('active');
+      }
+
+      if (tabName === 'home') renderHomeViews();
+      if (tabName === 'calc') updateDefaultRate();
+      if (tabName === 'po') renderPoCatalogGrid();
+      if (tabName === 'batch') renderPublicBatches();
+      if (tabName === 'arrived') renderPublicArrivedPhotos();
+      if (tabName === 'buyer') renderBuyerPortal();
+      if (tabName === 'admin') renderAdminView();
+    }
+
+    function toggleNotifications() {
+      const panel = document.getElementById('notifPanel');
+      if (!panel) return;
+      const willOpen = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !willOpen);
+      if (willOpen) {
+        (appState.notifications || []).forEach((n) => { n.unread = false; });
+        saveAppState();
+        renderNotifications();
+      }
+    }
+
+    function renderNotifications() {
+      const listEl = document.getElementById('notifListContainer');
+      const badgeEl = document.getElementById('notifBadge');
+      const notifs = appState.notifications || [];
+      const unreadCount = notifs.filter((n) => n.unread).length;
+
+      if (badgeEl) {
+        if (unreadCount > 0) {
+          badgeEl.textContent = String(unreadCount);
+          badgeEl.classList.remove('hidden');
+        } else {
+          badgeEl.classList.add('hidden');
+        }
+      }
+
+      if (!listEl) return;
+      if (!notifs.length) {
+        listEl.innerHTML = '<div class="text-[11px] text-[#8c6d78]">Belum ada notifikasi.</div>';
+        return;
+      }
+      listEl.innerHTML = notifs.map((n) => `
+        <div class="bg-white border border-[#ffd1e1] rounded-[12px] p-2.5">
+          <div class="flex items-center justify-between gap-2 text-[10px] text-[#8c6d78]">
+            <span class="font-extrabold text-[#f45d92]">${escapeHtml(n.tag || 'INFO')}</span>
+            <span>${escapeHtml(n.time || '')}</span>
+          </div>
+          <div class="text-[12px] font-bold text-[#4a353d] mt-0.5">${escapeHtml(n.title)}</div>
+          <div class="text-[11px] text-[#8c6d78]">${escapeHtml(n.desc)}</div>
+        </div>
+      `).join('');
+    }
+
+    function openPhotoLightbox(imgSrc, title, badge) {
+      const modal = document.getElementById('photoLightbox');
+      if (!modal) return;
+      document.getElementById('lightboxImg').src = imgSrc || DEFAULT_PO_SVG;
+      document.getElementById('lightboxTitle').textContent = title || 'Foto';
+      document.getElementById('lightboxBadge').textContent = badge || 'INFO';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhotoLightbox() {
+      const modal = document.getElementById('photoLightbox');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openIosInstallModal() {
+      const modal = document.getElementById('iosInstallModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeIosInstallModal() {
+      const dontShowChk = document.getElementById('dontShowIosAgainChk');
+      if (dontShowChk?.checked) {
+        try { localStorage.setItem(IOS_HIDE_KEY, '1'); } catch (e) {}
+      }
+      const modal = document.getElementById('iosInstallModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function maybeShowIosInstallModalOnLoad() {
+      try {
+        if (localStorage.getItem(IOS_HIDE_KEY) === '1') return;
+      } catch (e) {}
+      const ua = navigator.userAgent || '';
+      const isIosDevice = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isIosDevice && !isStandalone) {
+        openIosInstallModal();
+      }
+    }
+
+    function showToast(message) {
+      let toast = document.getElementById('appToastBanner');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'appToastBanner';
+        toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-[80] bg-[#4a353d] text-white text-[12px] font-bold px-4 py-2 rounded-full shadow-lg transition-opacity duration-200 pointer-events-none opacity-0';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toast._hideTimer);
+      toast._hideTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === STORAGE_KEY) {
+        appState = loadAppState();
+        applyBrandingToUI();
+        renderAllPoViews();
+        renderPublicBatches();
+        renderPublicArrivedPhotos();
+        renderBuyerPortal();
+        renderNotifications();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyBrandingToUI();
+      updateDefaultRate();
+      renderAllPoViews();
+      renderPublicBatches();
+      renderPublicArrivedPhotos();
+      renderBuyerPortal();
+      renderNotifications();
+      startOngoingGlideLoop();
+      maybeShowIosInstallModalOnLoad();
+    });
+  </script>
+<script>
+  function loginWithLine() {
+    const channelId = '2012819476';
+    const callbackUrl = encodeURIComponent(window.location.origin + '/api/line-callback');
+    const state = Math.random().toString(36).substring(2, 15);
+    window.location.href = https://line.me{channelId}&redirect_uri=${callbackUrl}&state=${state}&scope=profile%20openid;
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const lineName = params.get('line_name');
+    const linePic = params.get('line_pic');
+
+    if (lineName) {
+      window.history.replaceState({}, document.title, '/');
+
+      // Isi otomatis kolom input buyerLineWaInput dan jalankan handleBuyerLogin asli web Anda
+      const inputEl = document.getElementById('buyerLineWaInput');
+      if (inputEl) {
+        inputEl.value = lineName;
+        if (typeof handleBuyerLogin === 'function') {
+          handleBuyerLogin({ preventDefault: () => {} });
+        }
+      }
+
+      // Ganti foto profil buyer dengan foto profil LINE asli
+      if (linePic) {
+        setTimeout(() => {
+          const profileImg = document.querySelector('img[alt="Foto Profil Buyer"]');
+          if (profileImg) profileImg.src = linePic;
+        }, 300);
+      }
+    }
+  });
+</script>
+</body>
+</html>
